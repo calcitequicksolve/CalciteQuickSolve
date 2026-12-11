@@ -186,6 +186,12 @@ auth: {
 },
 ```
 
+Native CQS sessions persist across app and service restarts until sign-out or revocation.
+The browser cookie lifetime is set by `auth.sessionHours`. For silent gateway renewal,
+allow the `refresh_token` grant on the gateway's public client. For OIDC providers that
+require `offline_access`, include it in both the registered scopes and `auth.gateway.scopes`.
+Sign in once and save the connection to store the renewable grant on the device.
+
 Use the registration and scopes accepted by your gateway. `audience` and
 `resource` are optional. `discoveryUrl` can select an explicit HTTPS discovery
 document. Otherwise the app tries the issuer's OIDC discovery URL and falls
