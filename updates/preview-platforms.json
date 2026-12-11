@@ -10,29 +10,35 @@
       "architecture": "x64",
       "files": [
         {
-          "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWhJRlk2K2tCRGJKOFV0ejRkdmFWalhBazlXKy9mTis1MStpVEZEMjBpbXhrNk9IeG43cXdsQjZYVTFFVlE1NlVFTnlVOUlwMUZRQ3dxeXgvcTl1N3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0NDQzODQ5CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCkNLRjBzVUlxYUtWYUhjVXI0OFhPUmRYK0d0aTloRWZkMjRQNmgxRjI1a0laWHRaS1hEemxWT2w0MXdKTEhYY3A0cGMwMTdhMyt3V0NCSHA4cWd2UkN3PT0K",
+          "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcXVXMGZwRlk0bnE1SGo5YTdwOXg1djdtVC9CTm4xYTM5ZmpnMlExbHRybktvY2srV3JtTmlaVnB0b3JkRTJQalViUmd0aHVsUjRIdEZ5d25TS2NCVEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTczMDk4CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCitEMmtwMkhsQ2VKOFQwYkU3SHloYkpGOXpvbHpHMksvNXduSFphdStZeXFZSVpuTWMwbkxmTTZxZEkyc0VFMzZ1SkN2M092MEd6RGd3TGF1SHZ3eENBPT0K",
+          "bytes": 11526000,
           "signerSubject": "",
+          "timestamped": false,
           "kind": "installer",
           "filename": "CalciteQuickSolve_1.0.1_x64-setup.exe",
           "signatureStatus": "unsigned",
-          "timestamped": false,
-          "sha256": "eea3b2078258d49e25b63ee0c286832f1cb1e55b73c2d4779ad2ab35cdfa808e",
-          "bytes": 10761472
+          "sha256": "5510169147ab5b264c587dfebc8672de2aaadee75d6e4ad44259dad34918ec43"
         },
         {
+          "bytes": 32102912,
           "signerSubject": "",
+          "timestamped": false,
           "kind": "portable",
           "filename": "CalciteQuickSolve-1.0.1.exe",
           "signatureStatus": "unsigned",
-          "timestamped": false,
-          "sha256": "1682ef5ac9b67e967f7fdfc0028668256b98d15f8e1281edaa4e2cf15c0b3b40",
-          "bytes": 30896640,
-          "installedSha256": "36967f22026a6d9788496c5af931b9cde96ed7ed575228a18e23262f1b3bace5"
+          "installedSha256": "4b62c6371d9bc79b0d0ba6970b84b2248a806a75d7c50376e7748c8a8a91dc30",
+          "sha256": "b9d920ae8c3024419fc43e6db835cc70701a00793ce7af7da3db49809c5d026d"
+        },
+        {
+          "kind": "language",
+          "sha256": "fcdf1e805b6b3a7921911d2b82b450199018b051859c555a45d3d3d1ddf48db8",
+          "bytes": 472302,
+          "filename": "en-US.json"
         }
       ],
       "downloadHost": "github",
-      "publishedOn": "2026-11-11",
-      "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nRefreshed builds of the existing 1.0.1 beta for Windows, Android and the server.\n\n- Verify sign-in before showing green and show blocked or rejected sessions in red.\n- Collapse Server backups under an accordion in the server API settings.\n- Display timestamps as YYYY-MM-DD HH:mm:ss in the time zone shown in General.\n  Show when API credentials were generated and last used.\n- Save the open server editor with Save settings, and check the saved sign-in\n  when opening a server editor. Connection errors identify the redirected route.\n- Open native OAuth sign-in when a gateway redirects API metadata. Default\n  sign-in uses the configured issuer’s well-known OpenID Connect discovery.\n- Fix the Android launch crash and align the shared refresh arrows on all three\n  platforms. Place backup reference help beside its label.\n- Select workspaces while adding a server connection. Approval and an explicit\n  first sync still come before uploads. The connection test shows the server name,\n  ID and version. General settings lets you name a client or server.\n- Keep the connection editor usable during OAuth sign-in. Cancel the wait if you\n  close the browser page. Protect request headers with values and keep one blank\n  header row at a time.\n- Put Listeners in an accordion. The API credential table reserves active names,\n  allows reuse after revocation and shows the 30-day cleanup countdown.\n- Show client and peer names, IDs and last-seen times. Removed directory entries\n  reappear on the next authenticated request.\n- Remove a workspace from this server while keeping client and peer copies. The\n  next sync attempt requests approval again. Start its first sync after approval\n  to restore the server copy.\n\nLinux amd64 image: `slyke/calcitequicksolve-server:beta` or\n`slyke/calcitequicksolve-server:v1.0.1`. Both tags point to the same build.\n\nThe Windows installer carries the CQS updater signature. The Android 11+\nARM64 APK retains the existing app ID, certificate and internal build code for\nin-place installation. Use these downloads to replace an existing beta build.\n"
+      "publishedOn": "2026-12-11",
+      "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nRefreshed 1.0.1 Beta builds for Windows, Android and the self-hosted server.\n\n- Assign workspaces from the Workspaces button beside a saved server in Sync.\n  Connections check automatically; a manual connection test is optional.\n  Closing an editor with a new sign-in offers to save it.\n- Group existing settings under Workspaces, Sync, Files & storage, Search and\n  Desktop. Library location is in Files & storage; server listeners are in\n  General, backups in Files & storage, and peer links and approvals in Sync.\n  API credentials and MCP controls remain separate. Existing settings are retained.\n- Add General → Language. The external en-US.json catalogue contains shared UI,\n  help and runtime messages. Windows installs it beside the EXE; portable copies\n  can use the same file. English USA is the initial language.\n- Keep the note editor and footer height steady during autosave. Fit popouts to\n  their windows and remember each note's size and position when reopened.\n- Show raised and recessed toggle states across all themes, including note metadata.\n- Keep multiple workspaces open together in the WUI. Visible-workspace selection\n  controls display; API and peer sync use their assigned workspace IDs.\n- Use server sign-in for ordinary server workspaces. Encrypted workspaces retain\n  their vault password and timeout. The server reads its license from the configured\n  mounted file; no license means calculator-only mode, with no server trial.\n- Preserve gateway OAuth discovery, compact connection status and error tooltips,\n  workspace approval and first-sync actions, credential history, and local-copy removal.\n  Encrypted QR imports, browser routes and mounted license files are verified.\n\nLinux amd64 image: slyke/calcitequicksolve-server:beta or\nslyke/calcitequicksolve-server:v1.0.1. Both tags identify the same image.\n\nThe Windows installer has the CQS updater signature. The Android 11+ ARM64 APK\nkeeps the existing app ID, signing certificate and build code for in-place updates.\nAll application versions remain 1.0.1 Beta.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
     },
     {
       "schemaVersion": 1,
@@ -50,16 +56,16 @@
         {
           "kind": "apk",
           "filename": "CalciteQuickSolve-1.0.1-android-arm64.apk",
-          "bytes": 24956642,
-          "sha256": "a716845f0d900c2532872530c2476e97e5d99bc3ac885d781ca94aa9400b8fed",
+          "bytes": 26188177,
+          "sha256": "a598f01e5eb13f454d9053594de56402bf9a41917679454d47bfa995af72e2aa",
           "signatureStatus": "signed",
           "signerSubject": "C=US, O=Android, CN=Android Debug",
           "timestamped": false
         }
       ],
       "downloadHost": "github",
-      "publishedOn": "2026-11-11",
-      "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nRefreshed builds of the existing 1.0.1 beta for Windows, Android and the server.\n\n- Verify sign-in before showing green and show blocked or rejected sessions in red.\n- Collapse Server backups under an accordion in the server API settings.\n- Display timestamps as YYYY-MM-DD HH:mm:ss in the time zone shown in General.\n  Show when API credentials were generated and last used.\n- Save the open server editor with Save settings, and check the saved sign-in\n  when opening a server editor. Connection errors identify the redirected route.\n- Open native OAuth sign-in when a gateway redirects API metadata. Default\n  sign-in uses the configured issuer’s well-known OpenID Connect discovery.\n- Fix the Android launch crash and align the shared refresh arrows on all three\n  platforms. Place backup reference help beside its label.\n- Select workspaces while adding a server connection. Approval and an explicit\n  first sync still come before uploads. The connection test shows the server name,\n  ID and version. General settings lets you name a client or server.\n- Keep the connection editor usable during OAuth sign-in. Cancel the wait if you\n  close the browser page. Protect request headers with values and keep one blank\n  header row at a time.\n- Put Listeners in an accordion. The API credential table reserves active names,\n  allows reuse after revocation and shows the 30-day cleanup countdown.\n- Show client and peer names, IDs and last-seen times. Removed directory entries\n  reappear on the next authenticated request.\n- Remove a workspace from this server while keeping client and peer copies. The\n  next sync attempt requests approval again. Start its first sync after approval\n  to restore the server copy.\n\nLinux amd64 image: `slyke/calcitequicksolve-server:beta` or\n`slyke/calcitequicksolve-server:v1.0.1`. Both tags point to the same build.\n\nThe Windows installer carries the CQS updater signature. The Android 11+\nARM64 APK retains the existing app ID, certificate and internal build code for\nin-place installation. Use these downloads to replace an existing beta build.\n"
+      "publishedOn": "2026-12-11",
+      "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nRefreshed 1.0.1 Beta builds for Windows, Android and the self-hosted server.\n\n- Assign workspaces from the Workspaces button beside a saved server in Sync.\n  Connections check automatically; a manual connection test is optional.\n  Closing an editor with a new sign-in offers to save it.\n- Group existing settings under Workspaces, Sync, Files & storage, Search and\n  Desktop. Library location is in Files & storage; server listeners are in\n  General, backups in Files & storage, and peer links and approvals in Sync.\n  API credentials and MCP controls remain separate. Existing settings are retained.\n- Add General → Language. The external en-US.json catalogue contains shared UI,\n  help and runtime messages. Windows installs it beside the EXE; portable copies\n  can use the same file. English USA is the initial language.\n- Keep the note editor and footer height steady during autosave. Fit popouts to\n  their windows and remember each note's size and position when reopened.\n- Show raised and recessed toggle states across all themes, including note metadata.\n- Keep multiple workspaces open together in the WUI. Visible-workspace selection\n  controls display; API and peer sync use their assigned workspace IDs.\n- Use server sign-in for ordinary server workspaces. Encrypted workspaces retain\n  their vault password and timeout. The server reads its license from the configured\n  mounted file; no license means calculator-only mode, with no server trial.\n- Preserve gateway OAuth discovery, compact connection status and error tooltips,\n  workspace approval and first-sync actions, credential history, and local-copy removal.\n  Encrypted QR imports, browser routes and mounted license files are verified.\n\nLinux amd64 image: slyke/calcitequicksolve-server:beta or\nslyke/calcitequicksolve-server:v1.0.1. Both tags identify the same image.\n\nThe Windows installer has the CQS updater signature. The Android 11+ ARM64 APK\nkeeps the existing app ID, signing certificate and build code for in-place updates.\nAll application versions remain 1.0.1 Beta.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
     }
   ]
 }

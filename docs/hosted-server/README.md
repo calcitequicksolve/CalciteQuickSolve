@@ -1,161 +1,439 @@
-# CalciteQuickSolve Server 1.0.3 Beta with Docker or Podman
+# CalciteQuickSolve hosted server
 
-This example runs the browser UI and encrypted sync API on Linux amd64. It
-uses local SQLite storage and a single owner login. Keep the deployment files
-and data outside your Git checkouts.
+Server and shared WUI for **1.0.1 Beta**. The service runs unattended. The WUI
+opens workspaces with server sign-in and supports a separate vault password
+per workspace. Native connections resume using their device-local keys.
 
-Use `slyke/calcitequicksolve-server:v1.0.3` for this release or
-`slyke/calcitequicksolve-server:beta` to follow the beta channel.
-The Compose example pins `sha256:53726285d0dec2d915835fe36b6ca464405ee77a6ffd0d10506d7a5bacc8215f`.
-[Docker Hub](https://hub.docker.com/r/slyke/calcitequicksolve-server/tags)
+Clients and server peers use the CQS HTTP API for two-way workspace sync.
+In **Settings → Workspaces**, **Remove from server** deletes only
+this server’s copy and clears its peer selections. Client and peer copies stay
+intact. A client’s next sync attempt automatically adds a fresh approval request;
+approval and a device-initiated first sync are required before it is restored.
+Peer mirroring also needs workspace approval on the link again.
 
-## Set up
+Set this instance’s display name in **Settings → General**. API discovery
+reports the name and stable server ID. **Settings → API** includes listener
+settings, API credentials and the client directory. The directory records
+names, IDs and last-seen times; removing an entry preserves credentials and
+sync history, and the client reappears on its next request.
 
-Run these commands in Bash to download the example and create a password
-verifier. Set `engine=podman` to use Podman. Enter the password you want to use
-for the `owner` login.
+Use the API header shown in Settings, normally `X-CQS-API-Key`, with the
+generated credential as its value. A name may be reused once its active
+credential is revoked. Revoked credentials remain listed for 30 days.
+SQLite is the default; PostgreSQL supports deployments with network storage.
+Every allowed user/group shares the tenant and admin access. Protected
+workspaces use a shared vault password. The hosted WUI
+is part of the paid self-hosted distribution; native licensing is unchanged.
+Licensing services and PHP signing remain in Website/signing.
 
-```sh
-mkdir -p "$HOME/cqs-server"
-cd "$HOME/cqs-server"
-base=https://raw.githubusercontent.com/calcitequicksolve/CalciteQuickSolve/v1.0.3/docs/hosted-server
-curl -fsS "$base/compose.yaml" -o compose.yaml
-curl -fsS "$base/config.example.json5" -o config.json5
-engine=docker
-image=slyke/calcitequicksolve-server:v1.0.3
-"$engine" pull "$image"
-read -rsp 'Owner password: ' owner_password
-printf '\n'
-owner_hash=$(printf '%s\n' "$owner_password" | "$engine" run --rm -i "$image" hash-password)
-unset owner_password
-(umask 077; printf 'CQS_PUBLIC_BASE_URL=http://127.0.0.1:8788\nCQS_OWNER_PASSWORD_HASH=%s\n' "$owner_hash" > server.env)
-unset owner_hash
-(umask 077
- read -rsp 'Signed Full/Notes activation: ' cqs_activation
- printf '\n'
- printf '%s\n' "$cqs_activation" > server.activation)
-```
+## Build and run
 
-## Run with Docker Compose
+Build from the parent workspace containing the private Core and Server checkouts:
 
 ```sh
-docker compose up -d
-curl -fsS http://127.0.0.1:8788/readyz
+docker build -f server/Dockerfile -t calcitequicksolve-server:1.0.1-local .
 ```
 
-## Run with Docker or Podman
-
-Use the same `config.json5`, `server.env`, `engine`, and `image` from setup.
+For Podman, pass the Server ignore rules explicitly when building from the
+parent workspace.
 
 ```sh
-"$engine" volume create cqs-data
-"$engine" run -d --name cqs --restart unless-stopped \
-  --env-file server.env -p 127.0.0.1:8788:8788 \
-  -v "$PWD/config.json5:/config/config.json5:ro" -v cqs-data:/data \
-  -v "$PWD/server.activation:/run/secrets/cqs/activation:ro" \
-  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
-  "$image"
+podman build --ignorefile server/Dockerfile.dockerignore --platform linux/amd64 \
+  -f server/Dockerfile -t calcitequicksolve-server:1.0.1-local .
 ```
 
-## Activate the server
+The build compiles the shared Rust history engine to WASM, builds the Svelte WUI,
+and creates a Linux server executable using Node SEA and V8 code cache. The
+runtime image runs that executable as UID/GID 1000. It contains built WUI assets,
+PostgreSQL backup utilities and dependency notices. It has no server source tree,
+`node_modules`, separate Node interpreter, compiler or source maps. Browser
+JavaScript is an intentional WUI asset. Executable packaging is not DRM.
 
-The example config loads the signed Full/Notes activation from
-`license.file` at `/run/secrets/cqs/activation`. The container’s UID 1000
-needs read access to the file. Restart after replacing the activation.
-**Settings → License** shows the status, source, file path and any expiry.
-A single activation can cover multiple server nodes. Clients use their own
-activation. Without a valid activation file, the server opens in calculator
-mode and stores calculator history and settings in the browser. The License
-page displays license details. The server has no trial.
+`scripts/build-image.mjs --release` verifies the pinned, clean Core checkout and
+supplies Server/Core build hashes. Intermediate images stay local; building does
+not publish a release or push an image. For a standalone binary on the current
+OS/architecture, use Node 24.14+ and run `npm ci && npm run build`. Supply built
+WUI assets through `uiRoot` and compatible PostgreSQL backup tools separately
+outside Docker. The image includes PostgreSQL 17 utilities; newer database
+servers need matching or newer dump/restore utilities.
 
-## Use workspaces and sync
-
-Once the readiness check succeeds, open <http://127.0.0.1:8788> on the
-container host and sign in as `owner`. On the updated Beta image, activate
-workspaces under **Workspaces** to see their notes together. Choose a default
-workspace for new notes. Workspaces that use server sign-in open after login.
-Workspaces with a separate vault password require their own unlock.
-
-For remote clients, set up an HTTPS reverse proxy and set
-`CQS_PUBLIC_BASE_URL` to its external origin. In the Windows or Android beta,
-add that URL under **Settings → Files & sync → Server & encrypted sync**. With
-API sync enabled, clients sync their linked workspaces using their credentials
-and workspace keys. WUI activation is a browser preference. WebSocket
-notifications tell clients when to fetch changes over HTTP.
-
-Use **Settings → API** to create read/write sync credentials, approve
-or reject incoming workspace requests, and link server peers. **Request
-details** shows the requester, workspace and device information. A rejected
-request can be retried on the client. Each device starts its first sync after
-approval. For a server link, create a pairing code on the receiving server,
-select workspaces on the initiating server, and accept the offered IDs on the
-receiver. One link syncs both directions. Use the link form’s **Custom request
-headers** for gateway credentials and **OAuth sign-in** for the peer’s native
-OAuth registration. Set `peers.requireAuthenticatedPairing: true` on the
-receiver to require a CQS sync credential or OAuth sign-in for new links.
-Mirror a workspace
-whose keys have already rotated to a new server before starting the device’s
-first sync there. Use **Settings → MCP** for agent controls and read-only mode.
-
-## Container settings for Kubernetes
-
-- Run one replica on a Linux amd64 node. The container listens on TCP `8788`
-  and runs as UID/GID `1000`. Use `/livez` and `/readyz` for HTTP probes.
-- Mount the example config at `/config/config.json5` and inject
-  `CQS_OWNER_PASSWORD_HASH` from a Secret. Provide writable `/data` and
-  `/tmp` mounts with access for UID/GID `1000`.
-- Persist `/data` on local or block storage for SQLite. For NFS or other
-  network filesystems, configure PostgreSQL for metadata before startup.
-- Terminate TLS at your ingress and set `CQS_PUBLIC_BASE_URL` to the external
-  HTTPS origin. Put additional HTTPS origins in `publicAliases` and route
-  their hosts to the same Service. Preserve the original Host header. Register
-  `/api/v1/auth/oauth/wui/callback` on every WUI OAuth origin. Native OAuth
-  uses the primary origin’s callback.
-
-### Mount the activation Secret
-
-Copy the Secret template to your deployment directory and replace the value
-under `stringData.activation` with the signed activation. The `|-` block
-allows the token to span multiple lines. Indent each line by four spaces.
-CQS strips whitespace before verifying the token.
-[Kubernetes Secret template](kubernetes-license.yaml)
-
-Apply it in the same namespace as the CQS Deployment.
+Keep live config, credentials and data outside every repository. Copy
+`config.container.example.json5` to an external `/etc/cqs/config.json5`. Set
+`CQS_PUBLIC_BASE_URL` and create `CQS_OWNER_PASSWORD_HASH` using stdin:
 
 ```sh
-kubectl apply -n YOUR_NAMESPACE -f kubernetes-license.yaml
+docker run --rm -i calcitequicksolve-server:1.0.1-local hash-password
 ```
 
-In the Deployment’s pod template, add the following entries to the CQS
-container’s `volumeMounts` and the pod’s `volumes`.
+Enter the password, then end input. Store only the scrypt verifier; keep plaintext
+passwords out of command arguments and repositories. Configure allowed users and
+authentication methods, then run `docker compose up -d` from Server.
+The optional environment file defaults to `/etc/cqs/server.env`; override its
+location with `CQS_ENV_FILE`. Never create live `.env` files inside a repository.
 
-```yaml
-volumeMounts:
-  - name: cqs-server-license
-    mountPath: /run/secrets/cqs
-    readOnly: true
+The Compose example binds 8788 to host loopback, mounts `/config` read-only,
+persists `/data`, uses a read-only root filesystem and drops capabilities. Put a
+TLS reverse proxy in front for remote access. Provision new application
+directories for UID/GID 1000 without changing unrelated shared storage. A
+writable configuration directory permits validated WUI listener changes;
+read-only configurations remain externally managed.
+
+`CQS_CONFIG` selects a JSON5 file. Relative paths resolve from its directory.
+Whole values such as `'${CQS_DATABASE_URL}'` reference environment variables
+recursively. Unset variables become null, empty variables stay empty, partial
+substitutions are not performed, and resolved configuration is schema-validated.
+Secrets are masked in settings/discovery and excluded from ordinary logs.
+
+## NFS and PostgreSQL
+
+Use `config.postgres.example.json5` when `/data` lives on NFS. Immutable encrypted
+blobs and provider files may use NFS; PostgreSQL stores metadata. The filesystem
+must support durable fsync, atomic same-directory rename and hard links. Failed
+persistence prevents acknowledgement. Run **one application replica per tenant
+and provider tree**; PostgreSQL transactions do not coordinate multiple scanners.
+
+SQLite uses WAL and full synchronous commits. Its database, WAL and shared-memory
+files **must stay on a local filesystem**. Startup refuses detected NFS/SMB and
+other known network filesystems. Alternatively, set `database.path` to an
+absolute path on a separate local volume while keeping blobs on NFS. Unusual
+drivers can hide a remote backend from detection; preserve this storage rule.
+See [SQLite's WAL requirements](https://www.sqlite.org/wal.html).
+
+For the optional PostgreSQL example, copy the PostgreSQL config, set
+`CQS_DATABASE_URL` for its non-superuser `cqs` role (URL-encode password characters),
+`CQS_DATABASE_PASSWORD`, `CQS_POSTGRES_ADMIN_PASSWORD` and `CQS_DATA_DIRECTORY`:
+
+```sh
+docker compose --env-file /etc/cqs/server.env -f compose.yaml -f compose.postgres.yaml up -d
 ```
 
-```yaml
-volumes:
-  - name: cqs-server-license
-    secret:
-      secretName: cqs-server-license
-```
+The database has a separate persistent volume, no published port and an
+application role created by `deploy/postgres-init.sql`. External PostgreSQL is
+also supported. `database.caFile` enables verified TLS with your PostgreSQL CA.
+Changing the backend of existing data requires a verified migration; changing a
+configuration field does not migrate it.
 
-In the mounted server JSON5 config, use the following path.
+## License activation
+
+Notes and workspace sync require a signed CQS Full/Notes activation. The same activation can
+cover multiple mesh nodes. Servers and their clients can use different
+activations. Mount the signed activation as a read-only file and set
+`license: { file: '/run/secrets/cqs/activation' }` in the server JSON5 config.
+Relative paths resolve from the config file’s directory. Whitespace is
+stripped before signature verification, so the token can span several lines.
+Restart the server after changing the file. **Settings → License** displays
+the status, source, file path and any expiry.
+
+Without a valid activation file, signed-in users get calculator mode.
+Calculator history and settings in this mode are stored in the browser.
+There is no server trial. For a previously saved activation, mount the signed
+token and set `license.file` to its path.
+
+Startup diagnostics report the license state, mode and configured path.
+A `SERVER_LICENSE_WARNING` identifies an unconfigured, missing, unreadable,
+empty, invalid or expired activation and explains why calculator mode is used.
+Activation contents are excluded from these messages.
+
+## Authentication and client setup
+
+`auth.allowedUsers` and `auth.allowedGroups` are exact allowlists with **OR**
+semantics. Every allowed sign-in can administer the shared tenant. Under
+**Settings → API → Named API credentials**, create a workspace sync key
+with both read and write access, or a key scoped to clone backups. Keys are
+shown once, stored as SHA-256 verifiers, and can be revoked immediately.
+**Settings → MCP** controls agent access and its optional read-only mode.
+Authentication methods can be combined:
+
+- Standard login uses configured usernames, scrypt verifiers and groups.
+- Trusted-header login checks the actual socket peer against literal IPs/CIDRs
+  and an optional proxy secret. The proxy must strip client identity headers and
+  set its own. Forwarded client-IP headers never establish trust.
+- OpenID Connect verifies issuer/audience/signatures and uses authorization code
+  flow, PKCE, state and nonce. Configure separate `auth.oauth.wui` and
+  `auth.oauth.native` registrations. Their callbacks are
+  `/api/v1/auth/oauth/wui/callback` on the browser’s configured access URL
+  and `/api/v1/auth/oauth/native/callback` on `publicBaseUrl`.
+
+### Multiple access URLs
+
+Set the primary HTTPS origin in `publicBaseUrl` and additional origins in
+`publicAliases`, for example `['https://cqs.internal.example']`. Route each
+hostname to the same service and preserve its original `Host` header at the
+proxy. For WUI OAuth, register `/api/v1/auth/oauth/wui/callback` on each
+hostname. Native OAuth keeps its callback on the primary URL. Browser sessions
+are scoped per origin. Every configured URL serves the same server ID,
+workspaces and sync API.
+
+### Native gateway sign-in
+
+Advertise an OAuth gateway registration through `auth.gateway` so Windows and
+Android users can complete gateway and CQS sign-in with **Sign in with OAuth**.
+The gateway registration is a public native client using authorization code
+flow and S256 PKCE. Its loopback redirect is
+`http://127.0.0.1/cqs-gateway/callback` with a dynamically allocated port.
+Configure the gateway to permit that loopback redirect with any port.
 
 ```json5
-license: { file: '/run/secrets/cqs/activation' },
+auth: {
+  gateway: {
+    issuer: 'https://login.example.com',
+    clientId: 'cqs-native-gateway',
+    scopes: ['api.access'],
+    audience: 'https://cqs.example.com/api/v1/',
+    headerName: 'X-CQS-Gateway-Authorization',
+    responseMode: 'query',
+  },
+},
 ```
 
-Roll out the Deployment. Verify the mounted source under **Settings → License**.
+Use the registration and scopes accepted by your gateway. `audience` and
+`resource` are optional. `discoveryUrl` can select an explicit HTTPS discovery
+document. Otherwise the app tries the issuer's OIDC discovery URL and falls
+back to OAuth authorization-server metadata when OIDC discovery returns 404.
+The provider can advertise pushed authorization requests. Set `responseMode`
+to `form_post` when the client registration requires that response mode.
+Authelia's bearer authorization uses the `authelia.bearer.authz` scope. The
+existing CQS gateway deployment also registers `form_post` and the API audience.
 
-## Remove a workspace from this server
+`GET /api/v1/auth/discovery` publishes these public registration details before
+sign-in. Keep this route reachable through the proxy. NGINX or the gateway
+validates the gateway token and strips its header before forwarding to CQS.
+CQS then authenticates its own API credential or account session. The app
+keeps these credentials bound to the selected server. A provider's discovery
+document supplies endpoints and capabilities. The CQS administrator supplies
+the client ID and requested access in `auth.gateway`.
 
-In **Settings → Files & sync → Workspaces**, choose **Remove from server** and
-confirm. This deletes the server copy and clears its peer workspace selections.
-Clients and peers retain their copies. The next client sync attempt automatically
-adds the workspace to **Settings → API → Workspace approvals** again. Approve it,
-then start its first sync on the client to restore the server copy. Peer links
-also need workspace approval again. Removal does not cascade through the mesh.
+### Native OAuth settings
+
+The Windows and Android apps use the provider registration in `auth.oauth.native`.
+CQS reads the issuer’s OpenID Connect discovery document for OAuth endpoints.
+The server chooses the client ID, callback and default scopes. A local account
+can also be offered through `auth.local`.
+
+In **Advanced OAuth settings**, blank fields use the server configuration.
+**Expected issuer** and **Expected client ID** check the configured registration.
+Use the following server settings to control discovery and scopes.
+
+- `discoveryUrl` sets the default HTTPS `/.well-known/` discovery URL. When
+  omitted, CQS discovers it from `issuer`.
+- `allowedDiscoveryUrls` lists additional HTTPS discovery URLs clients may
+  select. Each document must declare the configured `issuer`.
+- `scopes` sets the default scopes. It defaults to `openid profile email`.
+  `allowedScopes` lists extra scopes a client may request. A client-supplied
+  scope list must include `openid`.
+
+`GET /api/v1/auth/discovery` advertises native login without provider secrets.
+Desktop and Android open the system browser. A short-lived callback ticket is
+polled with an app-held secret and PKCE verifier; tokens never enter redirect
+URLs. WUI login instead binds its callback to the initiating browser and uses
+HttpOnly/SameSite cookies, secure cookies on HTTPS, CSRF and origin checks.
+Restart discards incomplete OAuth flows; start login again.
+Allow the public OAuth callback paths through custom gateway header checks:
+the system browser cannot attach headers stored in the native app. Callback
+state/nonce validation and the app's PKCE-bound polling still protect sign-in.
+
+In Desktop/Android, open Settings → Sync → Server & encrypted sync.
+Add a server and set any required gateway headers. Use the X-CQS-API-Key row
+for a CQS API key. Test connection checks reachability and workspace access.
+The app stores headers and session credentials on each device and sends them
+with requests to CQS. When a gateway forwards its own Authorization header,
+set server `auth.bearerEnabled` to false. Re-login preserves bindings and edits.
+The app’s **Help & Docs → Connect to a CQS server** guide covers connection
+security, sign-in options, and sync controls.
+
+The native clients listen for change notifications at `/api/v1/sync/watch`.
+Reverse proxies can forward WebSocket upgrades on that path using the same
+authentication headers as the HTTP API. The WebSocket signals changes. Clients
+exchange encrypted workspace data over HTTP. If WebSocket is unavailable,
+clients wait their configured interval after each sync before polling again.
+
+Select one or more workspaces on each client connection. Incoming requests
+appear under **Settings → Sync → Workspace approvals**. Open **Request details**
+to see the workspace ID, requester and any client-reported device information.
+Approve or reject from that dialog. A rejected request can be sent again with
+**Retry workspace request** on the client. On each device, choose
+**Start first sync** after the approval notification appears. Unlock
+or set up the shared vault when prompted. Existing connections keep syncing.
+The WUI activation list is a browser preference.
+
+Join an existing workspace using its shared vault password/recovery key, or
+publish a selected local workspace. Local-only workspaces remain possible. For
+folder transport, share the native workspace's `cqs-sync-v1` directory and mount
+that directory at `sync.folder`. Never synchronize the live database, profile,
+device credentials or local recovery directory. The transport is encrypted;
+existing raw workspace files follow their existing local protection policy, so
+sharing the whole raw folder can expose plain notes.
+Existing optional native note-level keys still use native Security import/export;
+they are not personal signing-key material to distribute automatically with a
+connection. Native import waits safely if an existing protection key is missing.
+
+## Link servers
+
+1. On the receiving server, open **Settings → Sync → Server peers** and create
+   a pairing code.
+2. On the initiating server, enter the receiver’s HTTPS URL and pairing code.
+   Open **Custom request headers** for gateway or CQS API credentials, or
+   **OAuth sign-in** to authorize pairing with the receiver’s native OAuth
+   registration. Select the workspaces you want to mirror.
+3. On the receiver, accept each offered workspace ID on that link. Either side
+   can offer additional workspaces later. A workspace can use multiple links.
+
+The initiating server pulls and pushes over one link. Each node knows its
+direct peers. Peers preserve signed operation IDs, so changes returning
+through a cycle are applied once. Peers resume from saved cursors after a
+disconnect. Concurrent note revisions use the same merge and review as
+client sync.
+
+Set `peers.requireAuthenticatedPairing: true` on a receiver to require a
+CQS sign-in or a read/write API credential with the pairing code. OAuth is
+used during pairing. The peer credential takes over for background sync,
+and custom gateway headers stay on the outgoing link. Replace them from that
+link’s **Connection headers** section when a gateway credential changes.
+
+To let a peer’s WUI open a sign-in-only workspace, explicitly share server
+sign-in access with that peer. Rotate keys at the workspace’s originating
+server. For this beta, synchronize all replicas and pause edits and mirroring
+before rotating. Allow the new key epoch to propagate before resuming edits
+on the replicas.
+
+## Active workspaces and vault keys
+
+Open **Workspaces** and activate the workspaces whose notes you want to see
+together. Choose **Default save workspace** for new notes. Each note keeps its
+workspace, history and attachments. The WUI remembers the active selection
+across reloads. Deactivating a workspace hides its notes from the combined
+view. Open workspaces can continue syncing in that tab until locked or closed.
+Use /calc, /notes, /settings, /settings/api, /settings/mcp, or /settings/license
+to link directly to those views. Browser QR import accepts individual CQS
+note transfers through the camera or QR images. Use a transfer password for
+encrypted QR imports in the browser.
+
+The WUI encrypts IndexedDB and draft recovery per workspace. Unlocked vaults
+can resume on reload in the same tab while the browser sign-in is valid. The
+tab keeps encrypted unlock keys and the session supplies the wrapping key.
+Manual lock and 15 minutes of inactivity close protected vaults. Workspaces
+that use server sign-in stay open. Signing out closes all workspaces. Protected
+names appear in the picker after the first unlock in a browser.
+
+New workspaces default to **Server sign-in only**. Select **Separate vault
+password** to require an additional password. During an existing vault unlock,
+**Use server sign-in for future access to this workspace** changes its access.
+Any authorized WUI user can then open it online after signing in. This mode
+stores the workspace key in the server database and its backups, where an
+administrator or backup holder can use it to decrypt workspace data. Syncthing
+transport contains only the regular encrypted workspace records. Setting a new
+vault password with key rotation ends server sign-in access for the new epoch.
+
+After initial setup, the app shell, calculator worker and history WASM can work
+offline. Use a vault password or saved recovery key to open an offline workspace
+after reload. Save the optional recovery key for a new server sign-in workspace
+if you also use it offline or enroll a native client. The service worker caches
+the app shell and its assets. Browser storage can be evicted.
+
+Notes retain immutable revision DAGs and attachment dependencies. The shared
+Rust engine merges compatible offline edits and retains overlaps for the same
+Basic/Advanced review as native apps. Resolutions record reviewed parents and
+propagate. Calculator history merges by immutable UUID. Competing definitions,
+graphs and workspace-name edits require review. Whole device settings and
+license/transport secrets are not synchronized.
+
+Vault-key controls rotate future encryption to a new shared password/recovery
+key. Signed, journaled epoch transitions keep old history keys inside the new
+encrypted bundle while preserving opaque logical IDs. Save the new recovery key
+separately. Other clients retain old-epoch offline edits, unlock the updated
+vault and re-encrypt pending publications before resuming. Rotation cannot erase
+previously downloaded content. Remove revoked accounts/groups/API credentials
+separately: owner-level authorization permits enrolling a device again. Native
+sessions are bound to their device and are denied when it is revoked.
+
+Opaque IDs, sizes, timing, device IDs and graph topology remain visible. An
+actively malicious web host could replace newly delivered JavaScript and attack
+an unlocked browser key. Independently trusted native releases offer a stronger
+boundary. CSP prohibits third-party scripts and permits WASM compilation for
+the shared history engine.
+
+## Backup and restore
+
+The Web UI groups these operations under **Settings → API → Server backups**.
+Archives are prepared on the current server and downloaded for recovery or
+migration. The optional previous backup reference is the completed backup ID
+that the API calls a cursor. Use **Server peers** for ongoing workspace sync.
+
+Use a dedicated `backup:clone` key. `POST /api/v1/admin/clone` prepares a job;
+`GET /api/v1/admin/clone/{id}` reports status and its completed cursor;
+`GET /api/v1/admin/clone/{id}/archive` downloads resumable NDJSON. A convenience
+`GET /api/v1/admin/clone` prepares and streams a full clone. Supply the last
+completed cursor as `since` for an increment. Every increment has a complete
+native database snapshot and only additional required blobs. Expired/foreign
+cursors require a full clone. Advance a backup cursor only after verifying the
+final completion record and checksums.
+
+SQLite uses its online backup API. PostgreSQL exports one consistent snapshot
+for the dump and inventory. Archives retain encrypted history, wrapped keys,
+server sign-in keys, metadata and authentication verifiers. Uncommitted staging
+is excluded.
+**Archive encryption belongs to the caller**, without another CQS backup password
+layer. Protect and retain JSON5/env inputs, TLS keys/certificates and database
+role setup separately. Workspace passwords/recovery keys remain with clients.
+
+Restore offline into an **empty** data directory and, for PostgreSQL, an empty
+dedicated target database:
+
+```sh
+CQS_CONFIG=/etc/cqs/restore.json5 calcitequicksolve-server restore full.jsonl increment-1.jsonl
+```
+
+The restore config supplies the destination and backend. Restore verifies
+streams, chunks, manifests, native dumps, generation and blob closure. Existing
+data and truncated chains are rejected. It starts a new server generation,
+revokes sessions/server-created API keys and invalidates clone cursors.
+Configuration-defined credentials remain external. Clients reconcile retained
+local history and repair lost acknowledged objects from their encrypted journal.
+Take a fresh full clone after key rotation. A restore advertising an older key
+epoch deliberately pauses clients; use a clone matching the newer epoch or an
+authorized recovery of retained data before resuming. It never silently replaces
+a client's newer keys. Start a fresh full backup after restore. Regularly test
+restore; copying a running
+SQLite database directory is not a backup.
+
+## MCP and operations
+
+Enable `/mcp` with `mcp.enabled`. The official SDK provides Streamable HTTP and
+scoped tools reuse the domain services. Read-only mode hides content write tools.
+Content tools need an explicitly granted unlocked client; otherwise they report
+`NO_CONTENT_AGENT` or `WORKSPACE_LOCKED`. A grant permits requested plaintext to
+pass through the server to authorized callers while keys stay in the app.
+Writes default to dry-run and require expected history heads. Audit stores known
+operation names, workspace IDs and hashed principals, never tool arguments,
+credentials or note text, retaining at most 1,000 entries. Administrators can
+read `/api/v1/admin/audit`.
+
+`/livez` checks the process. `/readyz` checks database, blob/provider access and
+required WUI assets. Probes report version/build hash without tenant details.
+Logs/errors use `correlation_id` and stable codes without recording request
+bodies, auth headers or exception dumps. WUI settings provide listener, TLS,
+path and database checks. Listener changes validate before a confirmed restart
+and roll back the original configuration on failed startup. Database/data-root
+changes require offline migration. Apply proxy limits as well as app limits.
+
+## Verification
+
+```sh
+npm test
+node scripts/test-postgres.mjs
+node scripts/test-syncthing.mjs
+node scripts/generate-contract.mjs --check
+node tests/browser.mjs
+node scripts/test-image.mjs
+CQS_TEST_IMAGE_DATABASE=postgres node scripts/test-image.mjs
+```
+
+Set `CQS_TEST_ACTIVATION_FILE` to a signed activation file for packaged
+signed-publication and WebSocket tests.
+The image test checks the activation gate by default.
+
+Tests use disposable containers, fresh browser profiles and synthetic notes;
+never production profiles or Syncthing folders. Core native tests use
+`--test-threads=1`. See `docs/release-readiness-1.1.0.md` for actual results and
+limits. The [generated OpenAPI contract](docs/openapi.json), also served at
+`/api/v1/openapi.json`, generates Core's wire types from the same schemas.
