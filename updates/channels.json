@@ -42,34 +42,34 @@
     "architecture": "x64",
     "files": [
       {
-        "signatureStatus": "unsigned",
-        "filename": "CalciteQuickSolve_1.0.1_x64-setup.exe",
-        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcW12Q1hNN3pLbjljWkFjenVuRTcrWVEvbmFqTVM1U2VBVmovN3hDbTQ3YXcyNVByamNIZG84OU9uQnYzU0swWHppUDRRblVZSS9Kb25MV25vZVRKL2cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDI3ODY0CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCnlpeko4NC9aUWtlWHgxUTRkQko2eWliWWxNZTRMNjVtRGNNOVRMNUIveGVDVlltNVZvWEY5L0JsODhtbmtEWFMyQzV3NjIwbDFjNG53TldoL29xREJBPT0K",
-        "signerSubject": "",
         "kind": "installer",
-        "bytes": 11564760,
-        "sha256": "cdcbcccc7bcc2dba8ab0e6db0f09fe5d787a9f95a848a0a65c8aea27379e3f32",
-        "timestamped": false
+        "timestamped": false,
+        "bytes": 11626000,
+        "signatureStatus": "unsigned",
+        "sha256": "12d3d7e45654b3c7e530b622c51bf7cd79b794d7902538a21189caedc291583b",
+        "filename": "CalciteQuickSolve_1.0.1_x64-setup.exe",
+        "signerSubject": "",
+        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcXJpWHFpS2ZabjQrTU1WbnA1STVWWmNTZTkwZzFONUtGWmRQN0Z0dStSZndqTFlDSkQ0azkxc0I0eWo1dCtyUzdDeFlWayt5TGhnUGpVYU5uVnVoY2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjkxMTY3CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCmROeTFSVFJtV25UbnB0V2Nvd29aTnZFRFgvbXBLOXlaTkdEanZ5NDd0MlhJQ1dFQm9RWmlOUFFXeVR1TDl0QkI4eHNDMjFxSnV3MHp5RU9rcTNURERnPT0K"
       },
       {
+        "kind": "portable",
+        "timestamped": false,
+        "bytes": 32543744,
         "signatureStatus": "unsigned",
-        "installedSha256": "ff61a146fb732aace6148d95743276493d0cf84b6675d1b2be111d6a58135215",
+        "sha256": "2ddf2fc2083411e5bbb4211ebf5c1aa0f3307cb308c409c3fedf87b59f502946",
         "filename": "CalciteQuickSolve-1.0.1.exe",
         "signerSubject": "",
-        "kind": "portable",
-        "bytes": 32259072,
-        "sha256": "063e1c162cddb09d6df665b891501c4df1af2a12ca8deb8621e2712780f96340",
-        "timestamped": false
+        "installedSha256": "e95502e9f37b332657077667da23f924dcc7e5a05072967af4f761d1d0c79da7"
       },
       {
-        "bytes": 472458,
-        "sha256": "a16910cd50809d8e3c1c88beac84e28b0d8c4795565f4c4c3a768929dcf0a3d1",
         "kind": "language",
+        "sha256": "93a192c9ddf4f7da6c41b803a3c8792ff82c2cbe884d6cc7670c9f6617dff34f",
+        "bytes": 474523,
         "filename": "en-US.json"
       }
     ],
     "downloadHost": "github",
-    "publishedOn": "2026-12-11",
-    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nRefreshed 1.0.1 Beta builds for Windows, Android and the self-hosted server.\n\n- Show Save, Saving and Saved in one steady note footer button. File actions sit\n  at the top, and settings groups use tighter spacing.\n- Keep mobile Calc and Notes buttons visible at different zoom levels. Sidebar\n  and calculator section chevrons indicate expansion. Android foreground screenshots\n  can be enabled in Settings → Security → Screen privacy.\n- Keep native CQS sessions until sign-out or revocation. Windows and Android can\n  renew gateway access after restart when the gateway grants offline access.\n- Assign workspaces from the Workspaces button beside a saved server in Sync.\n  Connections check automatically; a manual connection test is optional.\n  Closing an editor with a new sign-in offers to save it.\n- Group existing settings under Workspaces, Sync, Files & storage, Search and\n  Desktop. Library location is in Files & storage; server listeners are in\n  General, backups in Files & storage, and peer links and approvals in Sync.\n  API credentials and MCP controls remain separate. Existing settings are retained.\n- Add General → Language. The external en-US.json catalogue contains shared UI,\n  help and runtime messages. Windows installs it beside the EXE; portable copies\n  can use the same file. English USA is the initial language.\n- Keep the note editor and footer height steady during autosave. Fit popouts to\n  their windows and remember each note's size and position when reopened.\n- Keep toggle labels centered in every theme. The bar appears at the top when selected and at the bottom when off.\n- Keep multiple workspaces open together in the WUI. Visible-workspace selection\n  controls display; API and peer sync use their assigned workspace IDs.\n- Use server sign-in for ordinary server workspaces. Encrypted workspaces retain\n  their vault password and timeout. The server reads its license from the configured\n  mounted file; no license means calculator-only mode, with no server trial.\n- Preserve gateway OAuth discovery, compact connection status and error tooltips,\n  workspace approval and first-sync actions, credential history, and local-copy removal.\n  Encrypted QR imports, browser routes and mounted license files are verified.\n\nLinux amd64 image: slyke/calcitequicksolve-server:beta or\nslyke/calcitequicksolve-server:v1.0.1. Both tags identify the same image.\n\nThe Windows installer has the CQS updater signature. The Android 11+ ARM64 APK\nkeeps the existing app ID, signing certificate and build code for in-place updates.\nAll application versions remain 1.0.1 Beta.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
+    "publishedOn": "2026-12-19",
+    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nWindows, Android and the self-hosted server stay on 1.0.1 Beta. Update all\nthree before using protected note sync.\n\n- Choose workspaces by name, Local or Server badge, and ID. Save settings\n  or Save server submits the selection. Cancel a pending request or pause\n  an individual link. Workspace details show the associated servers.\n- Review requests in Settings → Sync → Workspace approvals. The server\n  shows Awaiting first sync until the requesting client starts the upload.\n- Ordinary workspaces can sync with server sign-in. Authorized read/write\n  sync clients and the server can open ordinary content. Existing protected\n  workspaces retain their keys.\n- Native vaults replicate protected history and attachments as encrypted\n  records. Enroll matching vault keys on each native device. Optional\n  workspace and note passwords are required again after a vault lock.\n  Previously shared plain copies can remain readable.\n\nThe Linux amd64 image is available as slyke/calcitequicksolve-server:beta\nand slyke/calcitequicksolve-server:v1.0.1. The Windows installer carries\nthe CQS updater signature. The ARM64 Android Beta uses the existing CQS\nBeta signing identity.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
   }
 }

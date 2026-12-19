@@ -253,18 +253,28 @@ authentication headers as the HTTP API. The WebSocket signals changes. Clients
 exchange encrypted workspace data over HTTP. If WebSocket is unavailable,
 clients wait their configured interval after each sync before polling again.
 
-Select one or more workspaces on each client connection. Incoming requests
-appear under **Settings → Sync → Workspace approvals**. Open **Request details**
-to see the workspace ID, requester and any client-reported device information.
-Approve or reject from that dialog. A rejected request can be sent again with
-**Retry workspace request** on the client. On each device, choose
-**Start first sync** after the approval notification appears. Unlock
-or set up the shared vault when prompted. Existing connections keep syncing.
-The WUI activation list is a browser preference.
+In **Settings → Sync**, open **Workspaces** on the client connection. Check
+local or server workspaces, then choose **Save server** or **Save settings**.
+Use **Cancel request** to withdraw this device’s request. Once linked, you can
+pause a single workspace while other workspaces continue syncing. Workspace
+details list the servers using that workspace.
 
-Join an existing workspace using its shared vault password/recovery key, or
-publish a selected local workspace. Local-only workspaces remain possible. For
-folder transport, share the native workspace's `cqs-sync-v1` directory and mount
+On the server, open **Settings → Sync → Workspace approvals**. Approve or
+reject a request on its row. **Request details** shows device IDs and names.
+You can also preapprove a workspace ID. After rejection, choose **Retry
+workspace request** on the client. Approval leaves the server **Awaiting first
+sync** until the requesting device selects **Start first sync**. After upload,
+activate the new workspace in the WUI to include its notes in the current view.
+
+Ordinary workspaces use server sign-in for first sync. Native clients replicate
+vault-protected notes, history and attachments as encrypted records. Reading
+them requires the matching keys in an unlocked native vault. Transfer those
+keys to new devices using the existing key-sharing tools. An additional note
+or workspace password is required again after a vault lock. Existing copies
+and previously published versions of a plain note can remain readable after
+you enable encryption. A locked server can observe record sizes and timing.
+
+For folder transport, share the native workspace's `cqs-sync-v1` directory and mount
 that directory at `sync.folder`. Never synchronize the live database, profile,
 device credentials or local recovery directory. The transport is encrypted;
 existing raw workspace files follow their existing local protection policy, so
@@ -324,7 +334,8 @@ names appear in the picker after the first unlock in a browser.
 New workspaces default to **Server sign-in only**. Select **Separate vault
 password** to require an additional password. During an existing vault unlock,
 **Use server sign-in for future access to this workspace** changes its access.
-Any authorized WUI user can then open it online after signing in. This mode
+Authorized WUI users and native clients with read/write sync access can then
+open ordinary content. Protect sync API keys accordingly. This mode
 stores the workspace key in the server database and its backups, where an
 administrator or backup holder can use it to decrypt workspace data. Syncthing
 transport contains only the regular encrypted workspace records. Setting a new
@@ -333,7 +344,7 @@ vault password with key rotation ends server sign-in access for the new epoch.
 After initial setup, the app shell, calculator worker and history WASM can work
 offline. Use a vault password or saved recovery key to open an offline workspace
 after reload. Save the optional recovery key for a new server sign-in workspace
-if you also use it offline or enroll a native client. The service worker caches
+if you also use it offline. The service worker caches
 the app shell and its assets. Browser storage can be evicted.
 
 Notes retain immutable revision DAGs and attachment dependencies. The shared
