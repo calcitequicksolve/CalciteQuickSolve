@@ -42,34 +42,70 @@
     "architecture": "x64",
     "files": [
       {
-        "sha256": "bbd83b1fb1952adb86d7367f61ce4a4da52e77b16cf40de192ec54dd8d4da0e1",
+        "sha256": "d52bf764e71b195d7c2f72619bfc3aafd402e5b8bb1815ec48eb78a6d34eb014",
         "kind": "installer",
         "timestamped": false,
         "filename": "CalciteQuickSolve_1.0.1_x64-setup.exe",
         "signatureStatus": "unsigned",
         "signerSubject": "",
-        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcW94TWI5dXozT1ZPbDZIVC8xU3dGYWp1aExKc3F4Mkw4enJKTVh6NWNhQUpwc0NHU2JpN3RMbVFONjVqVlQ3T2Q5SDRrd0ZkU2VGT3FrMGgza1hqNEFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQwMTI5CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCmMxVTJPR2Z1Y0RVczBidEJQdis2MWFsSHpscDlqanJhVlBVcVNnNWgwWlF3SFpqTGFJQWlObTZqUnMyL0cyNTBjUG5zRTNLNkpTV0lSV25TUzRPVkNnPT0K",
-        "bytes": 11618001
+        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWw4RVkreEtMakh0TW45dTg4OGhmakwzZThXbjY3cGl1akVoV0ZYbnFaT05LL21HVkdzL1ZIQ21NRW9ZTm5abjYzZ0VYenZPMDlXUTQ1TzdJKzhpQXdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzY0OTMzCWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCkR1UHNOR0RwZGY1QXREOC84Q2FCNnpSTTVrUmZNRjR4V3BwTHE1MGJqOTRld3FkRjNmUHdqNXpaelVwMkM5cjhIVmFqR1RvNkpXUkRSRllOMlZTV0RBPT0K",
+        "bytes": 22551593
       },
       {
-        "sha256": "be6e4b41976284e808fe9317ed00c9e04cea3b98e834fff1413a21a9ead144c4",
-        "installedSha256": "acb0af91b4aaf9eacbfaa5550cb87416dc14466be6b2bf3a6fd1fe787d27bb59",
+        "sha256": "f848e15c9818b1bf7c6d23ea66d0b6ed231d9580c3341b00e8dd7e8248d1e94d",
+        "installedSha256": "9da71b41a86c0854bc375469a3a7afd8eceb5b11db59b2218e7f17dc10a9f240",
         "kind": "portable",
         "timestamped": false,
         "filename": "CalciteQuickSolve-1.0.1.exe",
         "signatureStatus": "unsigned",
         "signerSubject": "",
-        "bytes": 32544256
+        "bytes": 45901312
       },
       {
         "kind": "language",
-        "bytes": 474927,
         "filename": "en-US.json",
-        "sha256": "c650c7b225ef8e5c26caad8c7787579f8edea87242bcb10a5d3936804bce4a54"
+        "bytes": 529536,
+        "sha256": "9f1b7c135990e3a720c6930601ec0fda3d6a1a7251fa779fe8e0c18b48614418"
+      },
+      {
+        "kind": "language",
+        "filename": "en-AU.json",
+        "bytes": 529788,
+        "sha256": "63125299a914bc0088757b5de9612460f6990d3651d9681ba4180cb8eed8fff4"
+      },
+      {
+        "kind": "language",
+        "filename": "fr-FR.json",
+        "bytes": 643893,
+        "sha256": "2a017af0ee3608467f364143d133b330bab45629b19be3cf0da111d61f65cdd2"
+      },
+      {
+        "kind": "language",
+        "filename": "de-DE.json",
+        "bytes": 637187,
+        "sha256": "1afc6551372f11c6c2a90c880ce6110492aaea057a82bfa71e998412434fb6b7"
+      },
+      {
+        "kind": "language",
+        "filename": "es-ES.json",
+        "bytes": 623728,
+        "sha256": "051ad858701dfef7a6b35311ac7ec8978a900321636c476ed56bf5ca3ef1cbcc"
+      },
+      {
+        "kind": "language",
+        "filename": "zh-CN.json",
+        "bytes": 505987,
+        "sha256": "737736ed37f38dc45d34a89252db38c88fc92161bb640730020384b3c23303ef"
+      },
+      {
+        "kind": "language",
+        "filename": "ja-JP.json",
+        "bytes": 683315,
+        "sha256": "5b606465ad78bf61e54843a3c6195f4b56f70523869835d707665c6e9e206a04"
       }
     ],
     "downloadHost": "github",
     "publishedOn": "2026-12-20",
-    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nWindows, Android and the self-hosted server stay on 1.0.1 Beta. Update all\nthree before using protected note sync.\n\n- Settings → Sync lists first syncs at the top on Windows and Android.\n  Review workspace sync takes you to the list. Each row identifies the\n  server and workspace and shows what to do next.\n- Save server saves the connection and closes the editor. Discard changes\n  asks before dropping edits. Use Workspaces to select local or remote\n  workspaces for an existing server.\n- The server shows the result of preapproval below the button. Start\n  the first sync on each requesting device after approval.\n- Ordinary workspaces can sync with server sign-in. Authorized read/write\n  sync clients and the server can open ordinary content. Existing protected\n  workspaces retain their keys.\n- Native vaults replicate protected history and attachments as encrypted\n  records. Enroll matching vault keys on each native device. Optional\n  workspace and note passwords are required again after a vault lock.\n  Previously shared plain copies can remain readable.\n\nThe Linux amd64 image is available as slyke/calcitequicksolve-server:beta\nand slyke/calcitequicksolve-server:v1.0.1. The Windows installer carries\nthe CQS updater signature. The ARM64 Android Beta uses the existing CQS\nBeta signing identity.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
+    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nWindows, Android and the self-hosted server stay on 1.0.1 Beta. Update all\nthree before using protected note sync.\n\n## Changes in this beta\n\n- Choose Australian English, Simplified Chinese, French, German, Spanish or Japanese in Settings → General. US English remains available. Calculator keys and expression syntax stay in English. Translated interface text and offline guides are available for review.\n- Search 200 calculator keys, pin and reorder function sections, or open the reference for 265 examples. Calculator windows share input and word wrap. Matching brackets and error locations are highlighted.\n- Work with hashes, encodings, statistics, matrices, machine learning and signal processing. Text functions can take calculated values as input.\n- Notes have more English name suggestions, clearer revision details and a steadier editor during saves. The license removal action identifies the device it affects.\n- On Android, drag below a note to resize the editor. The compact calculator keeps four keys per row. The mobile app omits the desktop executable path and MCP controls.\n\n## Sync and workspaces\n\n- Settings → Sync lists first syncs at the top on Windows and Android.\n  Review workspace sync takes you to the list. Each row identifies the\n  server and workspace and shows what to do next.\n- Save server saves the connection and closes the editor. Discard changes\n  asks before dropping edits. Use Workspaces to select local or remote\n  workspaces for an existing server.\n- The server shows the result of preapproval below the button. Start\n  the first sync on each requesting device after approval.\n- Ordinary workspaces can sync with server sign-in. Authorized read/write\n  sync clients and the server can open ordinary content. Existing protected\n  workspaces retain their keys.\n- Native vaults replicate protected history and attachments as encrypted\n  records. Enroll matching vault keys on each native device. Optional\n  workspace and note passwords are required again after a vault lock.\n  Previously shared plain copies can remain readable.\n\n## Installing this refresh\n\nThe Linux amd64 image is available as `slyke/calcitequicksolve-server:beta`.\nPull the image again to get this build. If you already have the 1.0.1 Beta,\nrun the new installer or install the new APK over the existing app.\nThe Windows installer carries\nthe CQS updater signature. The ARM64 Android Beta uses the existing CQS\nBeta signing identity.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
   }
 }

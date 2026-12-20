@@ -1,6 +1,8 @@
 # Language files
 
-General settings lists JSON language files. Windows loads these from beside the executable; the installer includes `en-US.json`. Portable copies can place the same file beside the EXE. Android packages this catalogue and uses its private application directory. The server image includes the catalogue beside its executable and serves language assets with the WUI.
+Open Settings → General → Language and save the selection. The Windows installer, portable executable, Android app and web interface include US English, Australian English, Simplified Chinese, French, German, Spanish and Japanese. Windows also reads editable JSON catalogues beside the executable. Android uses the built-in translations on first launch and ignores an old factory copy of en-US.json after upgrades.
+
+Calculator function keys, names, examples and expression syntax stay the same in every language. Function search accepts the English names and descriptions as well as translated descriptions. Generated note titles use the same English word lists on every device. Older notes keep their original suggested names.
 
 Use a locale filename such as `en-US.json`, `en-CA.json`, or `fr-CA.json`:
 
