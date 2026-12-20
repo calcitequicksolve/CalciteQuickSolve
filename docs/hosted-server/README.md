@@ -255,15 +255,19 @@ clients wait their configured interval after each sync before polling again.
 
 In **Settings → Sync**, open **Workspaces** on the client connection. Check
 local or server workspaces, then choose **Save server** or **Save settings**.
+**Save server** closes the editor. **Discard changes** asks for confirmation
+if you edited the connection or selected workspaces.
 Use **Cancel request** to withdraw this device’s request. Once linked, you can
 pause a single workspace while other workspaces continue syncing. Workspace
 details list the servers using that workspace.
 
 On the server, open **Settings → Sync → Workspace approvals**. Approve or
 reject a request on its row. **Request details** shows device IDs and names.
-You can also preapprove a workspace ID. After rejection, choose **Retry
-workspace request** on the client. Approval leaves the server **Awaiting first
-sync** until the requesting device selects **Start first sync**. After upload,
+You can also preapprove a workspace ID. The result appears under the button.
+After rejection, choose **Retry workspace request** on the client. Approval
+leaves the server **Awaiting first sync**. On the requesting device, choose
+**Review workspace sync** or open **Settings → Sync**. Choose **Start first sync**
+under **First sync** for each approved workspace on that device. After upload,
 activate the new workspace in the WUI to include its notes in the current view.
 
 Ordinary workspaces use server sign-in for first sync. Native clients replicate
