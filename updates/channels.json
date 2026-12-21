@@ -42,70 +42,70 @@
     "architecture": "x64",
     "files": [
       {
-        "sha256": "0020d76e1957a6095d58255cd2097f1408caf63e9b8b211ac811f021cac717d2",
+        "sha256": "15ce0db537516c8e770ee4c9f284981567ecb7dd542c37e28cee53cbcfe06f40",
         "kind": "installer",
         "timestamped": false,
         "filename": "CalciteQuickSolve_1.0.1_x64-setup.exe",
         "signatureStatus": "unsigned",
         "signerSubject": "",
-        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWxDSU5Zck1MbnlHMmh1bFFMdXlJQWRGelUrdkdhcExSSEtWMXRyS2NJd3lIR1JHV1dIWk1aTnJjSDNHbTZsSTE0N0ZDZXp6NTN0MGY1dXJXUWJ4QVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE1NDI1CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCmg2NXVnODZybDd6cUE5YmdPVzV0Zzd4clIrNHZIMDhyTFBVKzdwd01RWUNUVTlxcDlzaTlXTlo2SW5MdE1vQ0dHb1VPUi9vdE5mUXpzVlBzb3NnM0R3PT0K",
-        "bytes": 23385151
+        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWlNbmp0a3FqeXR6MS95dFQvbDZrektmem1wQWJmdElLWkNJcU96Wit1bnpsVXU5TzhNL2x6bjRJUE9QM0tQZzZrdnVxb3lwTDhRQWJjd1BDRm9CUkFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE3MTI4CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCmM3M2o2MHdPNDM2bVA2MnNpUGl6eStjakJvYUhIaDJrWXA4Vkd2alhkQTVxbHlBdHhyamlaMVZhTzZWR2RBTG9leVpEQjhXT2dVYUpZTXVEdkM1eUJRPT0K",
+        "bytes": 23364371
       },
       {
-        "sha256": "76bb5081626d1635fd8d1e37c7ac09f913f64f6daff4ddabaf120e79ce79f672",
-        "installedSha256": "53f6795deb421cfa98377fda98404e05ca9a0088a4f05aba9d0453b0e937a4ef",
+        "sha256": "c6fa9a273aca49cc2b8768af05724353e10538c8551c8c605b11dd09426481dd",
+        "installedSha256": "70995e19b2f2d301cbca4c1ca5e04560de4add0cfb1e37974793b73fabf6ac77",
         "kind": "portable",
         "timestamped": false,
         "filename": "CalciteQuickSolve-1.0.1.exe",
         "signatureStatus": "unsigned",
         "signerSubject": "",
-        "bytes": 46728704
+        "bytes": 46744064
       },
       {
         "kind": "language",
         "filename": "en-US.json",
-        "bytes": 531222,
-        "sha256": "24a3db08200d9dd127ef5aa993e528a2a2cf456e04f3dde02c2ecfad5bf0de97"
+        "bytes": 531984,
+        "sha256": "1e712a1962c6eff88a07a200dc8f6d367ad0e100640c50e3c64521945154cf27"
       },
       {
         "kind": "language",
         "filename": "en-AU.json",
-        "bytes": 531474,
-        "sha256": "121a8d60c44309fd6c5a9460da7a719376b39d7915a4d7bb003b4ec264569d99"
+        "bytes": 532236,
+        "sha256": "394479542453fe58aa0ff89b5c3bc1523f964d4b6bf8eab6d3824922a7f43ff0"
       },
       {
         "kind": "language",
         "filename": "fr-FR.json",
-        "bytes": 645893,
-        "sha256": "44db416719894201851caef13cf63119513b140e28a79a30ac9a176a206456a9"
+        "bytes": 646807,
+        "sha256": "6ef3b47c40a9c24a3f8df6544bbcf940cb61de1e8f566a448d1a03f58ba5e77b"
       },
       {
         "kind": "language",
         "filename": "de-DE.json",
-        "bytes": 639144,
-        "sha256": "fd00ca5890a22ae298ea0f04899128e4cdc2e0239cfedb590e71819dfe7a76d8"
+        "bytes": 640008,
+        "sha256": "f81464f282e32d12b4c45e9015068a6f72f98aa4154163c7be4d5cf500b32337"
       },
       {
         "kind": "language",
         "filename": "es-ES.json",
-        "bytes": 625644,
-        "sha256": "e25679f2a782860edb26881b80e10c20c03555fa6c91fb2d71029611a4adbb0e"
+        "bytes": 626528,
+        "sha256": "6f3ff61042a47bf3066a0e2abdaf34e2ee50e0383784f8ab762c8b83c85d2583"
       },
       {
         "kind": "language",
         "filename": "zh-CN.json",
-        "bytes": 507712,
-        "sha256": "4ca519cb0543bb8c53053be0636517faa92411992e5dc3dab5dcd522f91861ed"
+        "bytes": 508460,
+        "sha256": "68deeb9470f3eba16f1430f18ab78fa53ea4c23ba69e84f6da5f14c4f88031bd"
       },
       {
         "kind": "language",
         "filename": "ja-JP.json",
-        "bytes": 685480,
-        "sha256": "83c8bfa7682b718802c6d8ce1ae96f24635def5c66bab0681d2a4c3680d3cea9"
+        "bytes": 686402,
+        "sha256": "39bd4e367ff58f06af51b460cd9faf6dd2295a2b76cad050771921ebb46079c5"
       }
     ],
     "downloadHost": "github",
     "publishedOn": "2026-12-21",
-    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nWindows, Android and the self-hosted server stay on 1.0.1 Beta. Update all\nthree before using protected note sync.\n\n## Changes in this beta\n\n- Graph ranges take up less space. On narrow screens, the expanded graph toolbar now wraps above the legend so you can read each curve’s label.\n- Type `toupper(sha256(\"abc\"))` for an uppercase digest or `tolower(HEX(255))` for `0xff`. Both functions work with text and nested calculations.\n- Preview Mermaid diagrams offline in Markdown notes and search results. Select a diagram to zoom or pan, copy its source, or save it as SVG or PNG. Open Settings → Help & Docs → Mermaid diagrams in notes for a paste-ready example.\n- Search results now have space between cards and a separate favorite star inside each card. Pinning a result keeps the current preview selected.\n- Action buttons now use the raised keycap design. Toggle buttons keep their existing state bars across all four visual styles in light and dark mode.\n- Choose Australian English, Simplified Chinese, French, German, Spanish or Japanese in Settings → General. US English remains available. Calculator keys and expression syntax stay in English. Translated interface text and offline guides are available for review.\n- Search 200 calculator keys, pin and reorder function sections, or open the reference for 267 examples. Calculator windows share input and word wrap. Matching brackets and error locations are highlighted.\n- Work with hashes, encodings, statistics, matrices, machine learning and signal processing. Text functions can take calculated values as input.\n- Notes have more English name suggestions, clearer revision details and a steadier editor during saves. The license removal action identifies the device it affects.\n- On Android, drag below a note to resize the editor. The compact calculator keeps four keys per row. The mobile app omits the desktop executable path and MCP controls.\n\n## Sync and workspaces\n\n- Settings → Sync lists first syncs at the top on Windows and Android.\n  Review workspace sync takes you to the list. Each row identifies the\n  server and workspace and shows what to do next.\n- Save server saves the connection and closes the editor. Discard changes\n  asks before dropping edits. Use Workspaces to select local or remote\n  workspaces for an existing server.\n- The server shows the result of preapproval below the button. Start\n  the first sync on each requesting device after approval.\n- Ordinary workspaces can sync with server sign-in. Authorized read/write\n  sync clients and the server can open ordinary content. Existing protected\n  workspaces retain their keys.\n- Native vaults replicate protected history and attachments as encrypted\n  records. Enroll matching vault keys on each native device. Optional\n  workspace and note passwords are required again after a vault lock.\n  Previously shared plain copies can remain readable.\n\n## Installing this refresh\n\nThe Linux amd64 image is available as `slyke/calcitequicksolve-server:beta`.\nPull the image again to get this build. If you already have the 1.0.1 Beta,\nrun the new installer or install the new APK over the existing app.\nThe Windows installer carries\nthe CQS updater signature. The ARM64 Android Beta uses the existing CQS\nBeta signing identity.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
+    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nWindows, Android and the self-hosted server stay on 1.0.1 Beta. Update all\nthree before using protected note sync.\n\n## Changes in this beta\n\n- In History, use the tag icon beside the star to add a searchable label, tags or a short comment to a calculation. A filled tag marks entries with details. Saving a recalled calculation creates a new entry with its own copy of those details.\n- Graph ranges take up less space. On narrow screens, the expanded graph toolbar now wraps above the legend so you can read each curve’s label.\n- Type `toupper(sha256(\"abc\"))` for an uppercase digest or `tolower(HEX(255))` for `0xff`. Both functions work with text and nested calculations.\n- Preview Mermaid diagrams offline in Markdown notes and search results. Select a diagram to zoom or pan, copy its source, or save it as SVG or PNG. Open Settings → Help & Docs → Mermaid diagrams in notes for a paste-ready example.\n- Search results now have space between cards and a separate favorite star inside each card. Pinning a result keeps the current preview selected.\n- Action buttons now use the raised keycap design. Toggle buttons keep their existing state bars across all four visual styles in light and dark mode.\n- Choose Australian English, Simplified Chinese, French, German, Spanish or Japanese in Settings → General. US English remains available. Calculator keys and expression syntax stay in English. Translated interface text and offline guides are available for review.\n- Search 200 calculator keys, pin and reorder function sections, or open the reference for 267 examples. Calculator windows share input and word wrap. Matching brackets and error locations are highlighted.\n- Work with hashes, encodings, statistics, matrices, machine learning and signal processing. Text functions can take calculated values as input.\n- Notes have more English name suggestions, clearer revision details and a steadier editor during saves. The license removal action identifies the device it affects.\n- On Android, drag below a note to resize the editor. The compact calculator keeps four keys per row. The mobile app omits the desktop executable path and MCP controls.\n\n## Sync and workspaces\n\n- Settings → Sync lists first syncs at the top on Windows and Android.\n  Review workspace sync takes you to the list. Each row identifies the\n  server and workspace and shows what to do next.\n- Save server saves the connection and closes the editor. Discard changes\n  asks before dropping edits. Use Workspaces to select local or remote\n  workspaces for an existing server.\n- The server shows the result of preapproval below the button. Start\n  the first sync on each requesting device after approval.\n- Ordinary workspaces can sync with server sign-in. Authorized read/write\n  sync clients and the server can open ordinary content. Existing protected\n  workspaces retain their keys.\n- Native vaults replicate protected history and attachments as encrypted\n  records. Enroll matching vault keys on each native device. Optional\n  workspace and note passwords are required again after a vault lock.\n  Previously shared plain copies can remain readable.\n\n## Installing this refresh\n\nThe Linux amd64 image is available as `slyke/calcitequicksolve-server:beta`.\nPull the image again to get this build. If you already have the 1.0.1 Beta,\nrun the new installer or install the new APK over the existing app.\nThe Windows installer carries\nthe CQS updater signature. The ARM64 Android Beta uses the existing CQS\nBeta signing identity.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
   }
 }
