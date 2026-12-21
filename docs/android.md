@@ -6,9 +6,9 @@ Find your way around the phone UI and understand which desktop workflows are sti
 
 ## Install the Android app
 
-Download the signed 1.0.0 ARM64 APK from the official CalciteQuickSolve GitHub Release. It requires Android 11 or later. Allow installation from your browser or file manager when Android asks, then open the downloaded APK. This is a direct APK distribution; it does not imply a Play Store listing.
+Download the signed 1.1.0 ARM64 APK from the official CalciteQuickSolve GitHub Release. It requires Android 11 or later. Allow installation from your browser or file manager when Android asks, then open the downloaded APK. This is a direct APK distribution; it does not imply a Play Store listing.
 
-- The 1.0.0 APK keeps the existing application ID and signing certificate, so it updates the earlier APK in place. Install it over the existing app to retain notes, settings, workspace connections and keys. Do not uninstall the app first.
+- The 1.1.0 APK keeps the existing application ID and signing certificate, so it updates the earlier APK in place. Install it over the existing app to retain notes, settings, workspace connections and keys. Do not uninstall the app first.
 - Calculator behavior, note formats, trial/licensing rules and portable encryption formats are shared with desktop.
 - Full-profile backup restore, ordered document tabs and file/attachment share intents remain unfinished. Shared workspace folders are available through the Android folder picker; main-library switching and automatic plain/encrypted exports remain Windows features.
 - Desktop tray, global shortcuts, Quick windows and popped-out windows are not Android features.
@@ -41,7 +41,7 @@ Use plot(...) for a 2D graph or plot3d(...) for a surface. On Android, pinch wit
 
 Start the Notes trial or activate a license in Settings → License. In an empty Notes view, use the create, file-import or QR-import icons; hold an icon to read its explanation.
 
-- Use Settings → Files & sync to create a shared folder workspace, a private local workspace, or receive one by QR. Shared folders can be selected in Syncthing; private local and QR-received workspaces remain inside the app until you move or copy notes into a shared workspace.
+- Use Settings → Workspaces to create a shared folder workspace, a private local workspace, or receive one by QR. Shared folders can be selected in Syncthing; private local and QR-received workspaces remain inside the app until you move or copy notes into a shared workspace.
 - Set up and unlock the receiving local vault first. Begin requests camera access. Keep the code in focus; use Scanner options → Compatibility if needed. Auto-lock pauses through transfer and review.
 - Red indicates searching, amber indicates a detected QR, and green indicates a valid transfer frame. Wait for the review, then Import and merge before stopping the sender.
 
@@ -52,7 +52,7 @@ Start the Notes trial or activate a license in Settings → License. In an empty
 
 ## Screenshots and vault unlock
 
-Android blocks screenshots by default. Settings → General → Allow screenshots and screen recording is a device-local opt-in; captured content can include any unlocked note or sensitive detail visible on screen.
+Android blocks screenshots by default. Settings → Security → Screen privacy → Allow screenshots in this app is a device-local opt-in; captured content can include any unlocked note or sensitive detail visible on screen.
 
 - The app reapplies its protected-window flag on startup and when it leaves the foreground. Verify behavior on your device before relying on recording or task-preview protection.
 - Vault unlock can use configured strong biometrics or the phone’s screen-lock PIN/password. There is no separate app PIN. Master-password and recovery routes remain available for existing vaults.
@@ -74,11 +74,11 @@ Open Settings → Help & Docs. The guide text and included screenshots are bundl
 
 Android keeps the original General workspace private. Create a separate shared workspace when you want another app to synchronize its notes. Calcite uses Android’s folder permission; it does not require root or all-files access.
 
-1. Open Settings → Files & sync → Workspaces, enter a name, and leave Storage set to Shared folder. Choose Create empty workspace.
+1. Open Settings → Workspaces, enter a name, and leave Storage set to Shared folder. Choose Create empty workspace.
 2. In Android’s folder picker choose a parent under Documents and allow access. Calcite creates a Calcite-Workspace-<name>-<UUID> subfolder. Select that exact subfolder in Syncthing and share it with the other device.
 3. To protect this workspace, first unlock your local vault, then choose Protect workspace and set a workspace password. Wait until encryption finishes before syncing the folder. On the receiving device, unlock its local vault and choose Unlock workspace with that password.
 4. On a receiving Android device, let Syncthing finish receiving the folder, then choose Connect workspace folder and select the folder containing cqs-library.json. On Windows use the same Connect workspace folder action.
-5. Activate the workspace and choose it under New notes → if you want new notes saved there. Move or copy existing notes into it using their workspace metadata controls. Selecting On this device only creates a private workspace that Syncthing cannot access.
+5. Choose the default save workspace for new notes, imports and calculations. Existing notes, drafts and calculations keep their workspace.
 6. Enable Watch external files. Android may suspend CQS in the background; reopening it scans incoming changes. Complete updates and compatible edits merge automatically by default, including edits made offline. Actual overlaps follow the selected conflict policy. Use the History refresh icon for an immediate scan.
 7. If folder access is revoked or the storage is unavailable, cached notes are retained and shared writes stop. Restore storage access, then use Connect workspace folder to select the same workspace again. Do not select a different or empty replacement folder.
 

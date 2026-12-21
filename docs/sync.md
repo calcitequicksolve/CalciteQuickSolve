@@ -6,27 +6,40 @@ Create or connect workspace folders and unlock their password-encrypted keys on 
 
 ## Immutable history and conflict review
 
-Use 1.0.0 or later on every editing device. CQS publishes immutable, hash-verified note states and parent links under notes/<note-id>/history. It uses Git-style history without creating a .git repository, shared index or HEAD. Each installation keeps its accepted copies, recovery journals and keys locally.
+Use 1.1.0 or later on every editing device. CQS publishes immutable, hash-verified note states and parent links under notes/<note-id>/history. It uses Git-style history without creating a .git repository, shared index or HEAD. Each installation keeps its accepted copies, recovery journals and keys locally.
 
 - Saved revisions and attachment dependencies travel through the shared folder. A passive Syncthing relay needs no running CQS instance, and editing devices can work offline.
 - Incoming objects are checked before activation. Missing parents, partial transfers, invalid bytes and locked encrypted records stay pending; repeated scans do not create duplicate history.
 - Compatible changes merge automatically by default. Different merge orders across several devices can be reconciled by combining their verified common versions; genuinely overlapping text, protection changes and deletion/edit disagreements require the configured conflict decision.
 - Keep Syncthing conflict copies enabled. maxConflicts = 0 can discard an unobserved raw-file collision. The normal positive limit is suitable; -1 retains unlimited conflict copies while testing.
 
+<a id="server-sync"></a>
+
+## Share a workspace through a CQS server
+
+In 1.1.0 you can connect the Windows or Android app to a server and open the same workspace in its web interface. A connection test checks access. Finish first sync on each device before you expect notes to arrive.
+
+1. Sign in to the web interface and open or create a workspace. For a password-protected workspace, keep its recovery key somewhere safe.
+2. In the app, open Settings → Sync → Add server connection. Give the connection a name, enter the server URL, sign in and choose Test connection.
+3. Choose the existing server workspace under Workspaces to synchronize. Check the workspace ID if names repeat. Save the server, wait for any required approval, then choose Start first sync.
+4. Open the same note on another client. Attach a small file, wait for Saved, then open the note and download the file on the second client. Changes can arrive while the note is open.
+
+> A linked server must accept the offered workspace. Sharing sign-in access is a separate choice. A mirrored workspace can remain locked until the receiving user supplies its vault password or the administrator shares access.
+
 <a id="workspaces"></a>
 
 ## Choose workspace folders
 
-Open Settings → Files & sync → Workspaces. Each workspace has its own folder, and each note belongs to one workspace.
+Open Settings → Workspaces. Each workspace has its own folder, and each note belongs to one workspace.
 
 - Create empty workspace starts a new collection; Connect workspace folder opens an existing synchronized folder. Receive workspace from QR code adds or merges a QR workspace. A receive icon beside an existing workspace only accepts its matching ID.
 - The left sidebar stays open while you tick or untick workspaces. Its three-dot Actions button opens a nearby popup with Details, QR Export <name> and QR Import <name>.
-- Files & sync lists Rename, the document-lines Details icon, QR Export, QR Import and a red X for deletion on one row. On mobile, the first actions stay left aligned and the red X stays at the far right above the workspace encryption controls. The desktop header no longer repeats the original workspace name.
+- Workspaces lists Rename, the document-lines Details icon, QR Export, QR Import and a red X for deletion on one row. On mobile, the first actions stay left aligned and the red X stays at the far right above the workspace encryption controls. The desktop header no longer repeats the original workspace name.
 
 1. Enter a name and choose Create empty workspace. Select a parent directory; Calcite creates a separate Calcite-Workspace-<name>-<UUID> folder without copying your existing notes.
 2. To connect a folder received from another device, choose Connect workspace folder and select its root containing cqs-library.json.
 3. Check the workspaces you want active in Settings or the history sidebar. History, search, and Trash combine their notes.
-4. Choose New notes → to set this device’s default save destination. New notes, Quick Notes, and imports use it; existing notes and drafts keep their workspace.
+4. Choose the default save workspace for new notes, imports and calculations. Existing notes, drafts and calculations keep their workspace.
 5. Use Rename beside a workspace to change its display name on this device. Its folder and note ownership stay the same.
 
 > Deactivating a workspace hides it from the combined view. It stays connected, receives file updates, and is included in backups. Choose another default before deactivating the current one. Activation does not change your sync tool’s folder shares.
@@ -40,7 +53,7 @@ Open Settings → Files & sync → Workspaces. Each workspace has its own folder
 
 ## Remove a workspace or move its notes to Trash
 
-In Settings → Files & sync, choose the red X at the right of the workspace’s action row. Select an action, wait three seconds for Confirm, then confirm. Changing the action restarts the delay.
+In Settings → Workspaces, choose the red X at the right of the workspace’s action row. Select an action, wait three seconds for Confirm, then confirm. Changing the action restarts the delay.
 
 - The original workspace stores calculator state and cannot be disconnected or permanently removed. Its notes can still move to Trash.
 - If the removed workspace was the default, Calcite chooses a remaining active workspace. At least one workspace remains active.
@@ -59,7 +72,7 @@ In Settings → Files & sync, choose the red X at the right of the workspace’s
 The nonblocking first-start suggestion offers Set up a library and Not now. It does not take focus from the calculator, require an account, or start the Notes trial.
 
 1. Continue using the original local library if it suits you. Choose Not now to dismiss the suggestion on this computer.
-2. To set up a different location, choose Set up a library, or open Settings → Files & sync → Library location.
+2. To set up a different location, choose Set up a library, or open Settings → Files & storage → Library location.
 3. Start the 30-day Notes trial or import an activation in Settings → License when you want to use Notes. The calculator remains free.
 
 > CQS operates fully offline. An external client handles any file transfer, sign-in, storage quota, and organizational sharing permissions. No Calcite account or hosted sync service is required.
@@ -90,7 +103,7 @@ The folder’s cqs-library.json manifest identifies its library and workspace. T
 
 1. On the first computer, configure Syncthing, Google Drive, or OneDrive to synchronize the entire newly created library folder. It must include cqs-library.json and the complete notes tree.
 2. Wait for the initial transfer to finish. Make the full contents available offline on the second computer; online-only placeholders are insufficient. Confirm that the provider actually synchronizes this folder between those computers—a backup-only configuration is not bidirectional sync.
-3. Install the current CQS version on the second computer. Save any existing work, then open Settings → Files & sync → Library location → Open an existing library.
+3. Install the current CQS version on the second computer. Save any existing work, then open Settings → Files & storage → Library location → Open an existing library.
 4. Select the library root containing cqs-library.json. Review the recognized library name, location, total note count, and encrypted-note count.
 5. Choose Use library and restart. This opens the selected library; it does not merge its notes with the previous local library.
 6. Verify an ordinary note and an attachment. For encrypted notes, complete the key-transfer steps below before expecting them to open.
@@ -99,7 +112,7 @@ The folder’s cqs-library.json manifest identifies its library and workspace. T
 
 ## Unlock protected workspaces on another device
 
-Protect workspace in Files & sync creates a separate password-protected key bundle that travels with that workspace. Set up and unlock a local vault on the receiving device, connect the shared folder, then choose Unlock workspace and enter the workspace password once. Thereafter, the receiving device’s local master password or Android device unlock opens its cached workspace key.
+Protect workspace in Workspaces creates a separate password-protected key bundle that travels with that workspace. Set up and unlock a local vault on the receiving device, connect the shared folder, then choose Unlock workspace and enter the workspace password once. Thereafter, the receiving device’s local master password or Android device unlock opens its cached workspace key.
 
 - Transfer the complete folder, including cqs-workspace-vault.json. CQS keeps a local protection record; deleting or replacing the shared bundle cannot silently turn later writes into plaintext.
 - For mixed plain/encrypted workspaces, create a workspace key in Settings → Security without choosing Protect workspace. Share its key in the initial password-encrypted QR import of a new workspace, or use Encrypted key backup & transfer for matching keys on an existing device. This does not enable whole-workspace storage encryption. The same local master password alone does not recreate keys.
@@ -123,13 +136,13 @@ Share cqs-library.json, the complete notes/ tree, and cqs-workspace-vault.json w
 | Encrypted note content, still encrypted | Local vault files stay private. A protected workspace includes only its own password-encrypted key bundle. |
 | Complete note files and their managed attachments | MCP grants, agent credentials, export destinations, and search caches |
 
-> A note link to a saved calculation on the first computer cannot resolve that calculation on the second unless its calculator history is separately imported. Renaming a workspace is a local display preference; it does not rename the library manifest.
+> Folder sync alone does not transfer calculations. A calculation link works on another device once the matching record is available there.
 
 <a id="handoff"></a>
 
 ## Receive complete updates while CQS is open
 
-Enable Watch external files in Settings → Files & sync. CQS checks connected workspace folders while running and scans on startup. Use the refresh icon beside History for an immediate scan after a sync.
+Enable Watch external files in Settings → Files & storage. CQS checks connected workspace folders while running and scans on startup. Use the refresh icon beside History for an immediate scan after a sync.
 
 - Complete non-conflicting updates and compatible merges apply automatically by default. Turn on Review every incoming note change to accept each incoming note explicitly, including after restart. Automatic concurrent merging can also be disabled separately.
 - An open note incorporates compatible updates while preserving typing and its cursor or selection where possible. Overlapping unsaved edits are retained and produce a notification.
@@ -141,7 +154,7 @@ Enable Watch external files in Settings → Files & sync. CQS checks connected w
 
 By default, CQS asks when you open a note whose changes cannot be determined automatically. The banner says X notes have conflicts and need review; its information button explains recovery. A ! beside a note’s star opens its review directly.
 
-- Files & sync offers Ask when opening the note, Use theirs and notify me, and Use mine and notify me. Review every incoming note change takes priority over automatic choices.
+- Files & storage offers Ask when opening the note, Use theirs and notify me, and Use mine and notify me. Review every incoming note change takes priority over automatic choices.
 - Basic review offers Keep my version, Use received version, Keep both as notes and Combine changes when the merge is clean. Advanced adds Base, editable result text and field choices. Originals remain in history.
 - My version and Received version have borders. Long comparisons show disputed excerpts with line numbers and a full-version toggle. Editing or saving the combined result keeps the complete note.
 - Resolve once on any unlocked installation. The resolution retains both inputs and travels to the other devices, clearing that conflict even if those devices were closed or had not reviewed it. Review-every-change users still review received resolutions.
@@ -164,7 +177,7 @@ Library location lets you reopen a previous library or choose Return to original
 
 ## When a library folder is unavailable
 
-If a selected folder disappears, has an incomplete manifest, or contains a different workspace identity, CQS blocks writes to that location and preserves accepted local notes. Let the sync finish, restore access, or reconnect the intended workspace in Files & sync.
+If a selected folder disappears, has an incomplete manifest, or contains a different workspace identity, CQS blocks writes to that location and preserves accepted local notes. Let the sync finish, restore access, or reconnect the intended workspace in Workspaces.
 
 - Reinitialise workspace is an explicit recovery option in the warning and workspace settings. Review its warning and confirmation delay. It backs up local recovery data and restores the expected workspace from accepted copies without replacing unrelated received notes.
 - Reinitialisation can lose changes that never reached the accepted local copy. Keep an independent backup and restore normal access first when possible.
@@ -211,9 +224,11 @@ Sync the entire notes tree, including attachment manifests, data chunks and any 
 Deleting a workspace folder outside Calcite does not remove its saved connection. A missing or inaccessible workspace is shown separately from ordinary file conflicts; cached notes and encryption keys are preserved.
 
 - In Review files, choose Workspace settings to restore or reconnect the folder, Remove connection to forget it on this device while keeping cached data, or Dismiss warning to hide that warning. Removing the connection has a three-second confirmation delay and chooses a remaining active default save workspace when needed.
-- A dismissed warning stays hidden across restarts until its error changes, or the folder recovers and later becomes unavailable again. Other workspaces and real file conflicts continue to appear normally. Missing-folder details and Remove connection are also available in Files & sync when monitoring is off.
-- In Files & sync, Keep files removes a stale connection without requiring the original folder. Permanent deletion also removes the workspace-owned cached data when the original directory is confirmed missing. If the folder exists, Calcite validates its identity before deleting workspace files; unrelated files remain.
+- A dismissed warning stays hidden across restarts until its error changes, or the folder recovers and later becomes unavailable again. Other workspaces and real file conflicts continue to appear normally. Missing-folder details and Remove connection are also available in Workspaces when monitoring is off.
+- In Workspaces, Keep files removes a stale connection without requiring the original folder. Permanent deletion also removes the workspace-owned cached data when the original directory is confirmed missing. If the folder exists, Calcite validates its identity before deleting workspace files; unrelated files remain.
 - Permission failures, provider outages and replacement folders are not treated as confirmed deletion. If Calcite cannot safely verify storage, permanent deletion stops; Keep files or Remove connection can still disconnect it.
 - For an unavailable folder, Delete cached copies only & disconnect is an explicit alternative. It permanently removes this device’s workspace cache without needing the old folder’s permission or provider. The original folder and files on other devices remain untouched; encryption keys are kept.
 - Move notes to Trash requires a writable workspace folder. It is disabled for an unavailable workspace with an explanation. Restore or reconnect its folder first to use that action. It keeps the workspace connected so notes can be restored.
 - The original workspace stores calculator state and cannot be disconnected. Restore its storage or resolve the reported problem in settings.
+
+For calculation transfers, see [Move or copy a saved calculation](calculations.md#calculation-workspaces).

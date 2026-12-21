@@ -6,7 +6,7 @@ Keep precise filters, add related results, and control the local semantic index.
 
 ## Enable search and choose a model
 
-Open Settings → Semantic search and select Enable semantic search. This makes the download and import controls available without starting a network transfer. If a model is already on this device, it loads automatically.
+Open Settings → Search and select Enable semantic search. This makes the download and import controls available without starting a network transfer. If a model is already on this device, it loads automatically.
 
 - Choose Begin download for the recommended model, or expand Offline model setup and choose Import model folder for files you already have. Once a model is available, indexing and search run on your device.
 - Your search queries and note contents are not uploaded for embedding.
@@ -29,7 +29,7 @@ Choose Begin download to fetch the approximately 91 MB all-MiniLM-L6-v2 model fr
 
 ## Set up without internet access
 
-Enable semantic search, then expand Settings → Semantic search → Offline model setup. Prepare one folder containing these three files:
+Enable semantic search, then expand Settings → Search → Offline model setup. Prepare one folder containing these three files:
 
 - On a connected computer, download the three files linked in Offline model setup, or copy them from a working CQS installation.
 - Transfer that folder to the offline computer, for example on a USB drive. Keep all three files directly inside the selected folder.
@@ -64,7 +64,7 @@ Verify model checksums is on by default and optional for a local import. Turn it
 
 ## Use regular search
 
-Search the active workspaces. Exact matches appear first, followed by related results ranked by semantic similarity. Type and tag filters continue to apply, and note results identify their workspace.
+In 1.1.0, select the magnifying glass beside History to show the search box, type filter, Advanced search and sort order. Select it again to clear the text and tag selection and hide the controls. The chosen type and sort order remain in effect. A dot marks an active filter. A count such as 3/10 means three of ten entries are shown. Use the smaller refresh button to scan for changes.
 
 - The index uses note titles, text, tags, and labels.
 - Saved calculation expressions and results can also be indexed.

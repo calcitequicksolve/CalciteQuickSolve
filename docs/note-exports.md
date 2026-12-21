@@ -12,7 +12,7 @@ Live disk exports are available in the desktop app under full Notes → Note opt
 
 ## Set up a live Markdown or text file
 
-Check Live Markdown / text to enable the destination. Its format selector appears below the checkbox only while enabled. Choose Markdown or Plain text and use Choose plain export destination to apply a changed format or location. A successful note save updates the configured file.
+In the Windows app, open Note options and choose Live Markdown / text. While the file picker is open, the note waits for your choice. To return without setting a destination, choose Cancel beside the checkbox. Once enabled, choose Markdown or Plain text. Use Choose plain export destination to change the file. Each successful save updates it.
 
 ![Set up a live Markdown or text file](images/notes-live-exports.png)
 

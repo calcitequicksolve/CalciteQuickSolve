@@ -19,6 +19,33 @@ plot(sin(x), cos(x))
 
 ![Plot a pair of curves](images/plot-curves.png)
 
+<a id="coordinates"></a>
+
+## Use a coordinate inside a calculation
+
+In 1.1.0 the two vectors below give a dot product of 22. The first line plots sin(22+x). The second evaluates it at x = 1 in radians. Use the second form inside a hash, which needs a fixed value.
+
+```
+sin(matmul([5,2,4],[2,2,2])+x)
+sin(matmul([5,2,4],[2,2,2])+1)
+```
+
+[Browse calculator functions and examples](calculator-functions.md)
+
+<a id="time"></a>
+
+## Animate a graph with t
+
+Use t for elapsed playback time in seconds, including fractions. All curves in a plot share the same clock. Try these expressions one at a time in RAD at 1× speed. In Settings → Calc, set Graph loop (seconds) to a whole number from 1 to 3600. By default, t counts from 0 up to 60 and then repeats. Set it to 1 for the fraction of each second. For a smooth loop, choose a duration that completes a whole number of cycles. For example, sin(x-pi*t) repeats every two seconds in RAD.
+
+- `sin(x-2*pi*t)` — Move a sine wave to the right by one wavelength every second.
+- `sin(x-pi*t)` — Move the wave at half speed, with a two-second cycle.
+- `sin(x)*cos(t)` — Make a standing wave grow, flatten and invert.
+- `sin(sqrt(x^2+y^2)-t)` — Send circular ripples outwards across a 3D surface.
+- `mod(t,1)` — Repeat the fractional part of each second, from 0 up to but excluding 1.
+
+> Pause freezes time. Play resumes it and Restart returns to zero. Choose a speed from 0.25× to 4×. Playback pauses while the graph is out of view. With reduced motion enabled, press Play to start. A saved $t and a parameter such as t in $wave(t) keep their own values.
+
 <a id="view"></a>
 
 ## Give the graph room

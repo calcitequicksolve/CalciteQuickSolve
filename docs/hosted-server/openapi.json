@@ -1,0 +1,3818 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "CalciteQuickSolve Server API",
+    "version": "1.1.0",
+    "description": "Protocol 1. Single shared tenant with an activated server. Clients use read and write permissions for signed encrypted workspace sync. The API never accepts API keys in URLs."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/v1/meta": {
+      "get": {
+        "operationId": "get__api_v1_meta",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Public CQS discovery with version, server name and stable ID. Workspace sync and client directory requests authenticate separately."
+      }
+    },
+    "/api/v1/auth/discovery": {
+      "get": {
+        "operationId": "get__api_v1_auth_discovery",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Public native sign-in configuration. The optional gateway object advertises the public OAuth client registration configured in auth.gateway, including issuer, scopes, audience or resource, headerName and responseMode. Clients complete gateway sign-in before CQS sign-in. Client secrets are excluded."
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "post__api_v1_auth_login",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session": {
+      "get": {
+        "operationId": "get__api_v1_auth_session",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Same-origin web app requests with X-CQS-Request can receive a session-bound vaultResumeKey for the current browser cookie."
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "post__api_v1_auth_logout",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "post__api_v1_auth_refresh",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/oauth/{client}/start": {
+      "post": {
+        "operationId": "post__api_v1_auth_oauth_client_start",
+        "security": [],
+        "parameters": [
+          {
+            "name": "client",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/oauth/{client}/poll": {
+      "post": {
+        "operationId": "post__api_v1_auth_oauth_client_poll",
+        "security": [],
+        "parameters": [
+          {
+            "name": "client",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/oauth/{client}/callback": {
+      "get": {
+        "operationId": "get__api_v1_auth_oauth_client_callback",
+        "security": [],
+        "parameters": [
+          {
+            "name": "client",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/devices": {
+      "get": {
+        "operationId": "get__api_v1_devices",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_devices",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/revoke": {
+      "post": {
+        "operationId": "post__api_v1_devices_id_revoke",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces": {
+      "get": {
+        "operationId": "get__api_v1_workspaces",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Native and API clients receive workspaceNames. Same-origin web sessions receive browserWorkspaces. Both maps associate IDs with names for server sign-in workspaces only. The roster contains no raw keys."
+      },
+      "post": {
+        "operationId": "post__api_v1_workspaces",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Workspace created. Supplying browserKey opts into server sign-in access and requires an authorized web app administrator."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Incoming native workspace IDs require approval before creation. A native client can supply syncKey, the base64 workspace key, for a new server sign-in workspace. It cannot be combined with browserKey or grant access to an existing protected workspace. Administrators can create a workspace in the web app."
+      }
+    },
+    "/api/v1/workspaces/{id}/remove": {
+      "post": {
+        "operationId": "post__api_v1_workspaces_id_remove",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "workspace"
+                ],
+                "properties": {
+                  "workspace": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Must match the workspace ID in the URL."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        },
+        "description": "Admin only. Permanently remove this server copy and clear its peer workspace selections, preserving client and peer copies. The next client sync attempt automatically creates an approval request. Approval and explicit first sync are required for restoration."
+      }
+    },
+    "/api/v1/workspaces/{id}/keys": {
+      "get": {
+        "operationId": "get__api_v1_workspaces_id_keys",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_workspaces_id_keys",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyRotation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/browser-key": {
+      "get": {
+        "operationId": "get__api_v1_workspaces_id_browser_key",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie requests also require X-CQS-CSRF."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "404": {
+            "description": "Workspace not found."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        },
+        "description": "Retrieve the current key and epoch for a server sign-in workspace using a same-origin web app session or a trusted proxy identity."
+      },
+      "put": {
+        "operationId": "put__api_v1_workspaces_id_browser_key",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceBrowserGrant"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "404": {
+            "description": "Workspace not found."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        },
+        "description": "Enable server sign-in access for an existing workspace. An authorized web app administrator supplies the current workspace key and epoch."
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "operationId": "get__api_v1_admin_audit",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/clients": {
+      "get": {
+        "operationId": "get__api_v1_clients",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "List authenticated clients and directly connected servers with display names, IDs and last-seen times. Requires workspace sync access."
+      }
+    },
+    "/api/v1/clients/{id}/forget": {
+      "post": {
+        "operationId": "post__api_v1_clients_id_forget",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Hide a client from the directory until its next request. Its credentials, device key and sync history remain valid."
+      }
+    },
+    "/api/v1/admin/profile": {
+      "get": {
+        "operationId": "get__api_v1_admin_profile",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Read this server’s display name and stable ID."
+      },
+      "put": {
+        "operationId": "put__api_v1_admin_profile",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Update the display name without changing the server ID or restarting listeners."
+      }
+    },
+    "/api/v1/workspaces/{id}/inventory": {
+      "get": {
+        "operationId": "get__api_v1_workspaces_id_inventory",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/changes": {
+      "get": {
+        "operationId": "get__api_v1_workspaces_id_changes",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/events": {
+      "get": {
+        "operationId": "get__api_v1_workspaces_id_events",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/blobs/{digest}": {
+      "get": {
+        "operationId": "get__api_v1_workspaces_id_blobs_digest_",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "digest",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Range",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "description": "bytes=start-end or bytes=start-"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "206": {
+            "description": "Resumable byte range."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          },
+          "416": {
+            "description": "Range is outside the retained file."
+          }
+        }
+      },
+      "put": {
+        "operationId": "put__api_v1_workspaces_id_blobs_digest_",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "digest",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "contentEncoding": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/uploads/{upload}": {
+      "put": {
+        "operationId": "put__api_v1_workspaces_id_uploads_upload_",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "upload",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          },
+          {
+            "name": "Content-Range",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^bytes [0-9]+-[0-9]+/[0-9]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "contentEncoding": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_upload_status",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "upload",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/uploads/{upload}/complete": {
+      "post": {
+        "operationId": "post__api_v1_workspaces_id_uploads_upload_complete",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "upload",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/publish": {
+      "post": {
+        "operationId": "post__api_v1_workspaces_id_publish",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Publication"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/acknowledgements": {
+      "post": {
+        "operationId": "post__api_v1_workspaces_id_acknowledgements",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        }
+      }
+    },
+    "/api/v1/workspace-requests": {
+      "get": {
+        "operationId": "get__api_v1_workspace_requests",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "List workspace IDs with their approval status."
+      },
+      "post": {
+        "operationId": "post__api_v1_workspace_requests",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "workspaces"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "request",
+                      "cancel"
+                    ],
+                    "default": "request"
+                  },
+                  "workspaces": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "client": {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "platform",
+                      "version"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      "platform": {
+                        "enum": [
+                          "windows",
+                          "android",
+                          "web"
+                        ]
+                      },
+                      "version": {
+                        "type": "string",
+                        "maxLength": 32
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Request or retry admission for workspace IDs without uploading data. Use action cancel with the requesting client device ID to withdraw this device only. Approval is preserved."
+      }
+    },
+    "/api/v1/admin/workspace-requests": {
+      "get": {
+        "operationId": "get__api_v1_admin_workspace_requests",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "List requester names, device details, timestamps and approval decisions. An approved workspace with hosted false is awaiting its first upload."
+      },
+      "post": {
+        "operationId": "post__api_v1_admin_workspace_requests",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "workspace"
+                ],
+                "properties": {
+                  "workspace": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "decision": {
+                    "enum": [
+                      "approve",
+                      "reject"
+                    ],
+                    "default": "approve"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Approve an incoming workspace or reject a pending request. A rejected request must be sent again."
+      }
+    },
+    "/api/v1/admin/license": {
+      "get": {
+        "operationId": "get__api_v1_admin_license",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Returns the server mode, configured activation file and license status. Licenses are loaded at startup."
+      }
+    },
+    "/api/v1/admin/peers": {
+      "get": {
+        "operationId": "get__api_v1_admin_peers",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_admin_peers",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/peers/invite": {
+      "post": {
+        "operationId": "post__api_v1_admin_peers_invite",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/peers/oauth/start": {
+      "post": {
+        "operationId": "post__api_v1_admin_peers_oauth_start",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Start a native OAuth flow for pairing with a peer origin. Returns the provider URL and a short-lived attempt ID."
+      }
+    },
+    "/api/v1/admin/peers/oauth/poll": {
+      "post": {
+        "operationId": "post__api_v1_admin_peers_oauth_poll",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Check a peer OAuth attempt. The native session token remains on the initiating server."
+      }
+    },
+    "/api/v1/admin/peers/{id}": {
+      "put": {
+        "operationId": "put__api_v1_admin_peers_id_",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/peers/{id}/headers": {
+      "put": {
+        "operationId": "put__api_v1_admin_peers_id_headers",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Replace the custom headers for an outgoing peer link. Responses expose header names only."
+      }
+    },
+    "/api/v1/admin/peers/{id}/unlink": {
+      "post": {
+        "operationId": "post__api_v1_admin_peers_id_unlink",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/status": {
+      "get": {
+        "operationId": "get__api_v1_admin_status",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/settings": {
+      "get": {
+        "operationId": "get__api_v1_admin_settings",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/settings/validate": {
+      "post": {
+        "operationId": "post__api_v1_admin_settings_validate",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/settings/apply": {
+      "post": {
+        "operationId": "post__api_v1_admin_settings_apply",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/paths/validate": {
+      "post": {
+        "operationId": "post__api_v1_admin_paths_validate",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/database/test": {
+      "post": {
+        "operationId": "post__api_v1_admin_database_test",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/keys": {
+      "get": {
+        "operationId": "get__api_v1_admin_keys",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_admin_keys",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/keys/{id}/revoke": {
+      "post": {
+        "operationId": "post__api_v1_admin_keys_id_revoke",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/clone": {
+      "get": {
+        "operationId": "get__api_v1_admin_clone",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_admin_clone",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/clone/{id}": {
+      "get": {
+        "operationId": "get__api_v1_admin_clone_id_",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/clone/{id}/archive": {
+      "get": {
+        "operationId": "get__api_v1_admin_clone_id_archive",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Range",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "description": "bytes=start-end or bytes=start-"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "206": {
+            "description": "Resumable byte range."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "416": {
+            "description": "Range is outside the retained file."
+          }
+        }
+      }
+    },
+    "/api/v1/content-agents/register": {
+      "post": {
+        "operationId": "post__api_v1_content_agents_register",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/content-agents/poll": {
+      "post": {
+        "operationId": "post__api_v1_content_agents_poll",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/content-agents/complete": {
+      "post": {
+        "operationId": "post__api_v1_content_agents_complete",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "post__mcp",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      },
+      "get": {
+        "operationId": "get__mcp",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete__mcp",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/sync-key": {
+      "post": {
+        "operationId": "post__api_v1_workspaces_id_sync_key",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current sync grant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "format": "byte"
+                    },
+                    "epoch": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "epoch"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "404": {
+            "description": "Workspace not found."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          },
+          "410": {
+            "description": "WORKSPACE_REMOVED. Preserve local notes and pause this workspace. A new approval request is recorded automatically."
+          }
+        },
+        "description": "Native and API clients with read and write access can obtain the current key for a server sign-in workspace. Password-protected workspaces return VAULT_PASSWORD_REQUIRED."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CQS-API-Key",
+        "description": "Header name is deployment-configurable and advertised by /api/v1/meta."
+      },
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-cqs-session",
+        "description": "HttpOnly WUI session; unsafe cookie requests also require X-CQS-CSRF."
+      }
+    },
+    "schemas": {
+      "Publication": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "number",
+            "const": 1
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "workspace": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "device": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "objects": {
+            "minItems": 1,
+            "maxItems": 10000,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "entity": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "note",
+                    "attachment",
+                    "calculation",
+                    "variable",
+                    "function",
+                    "metadata",
+                    "graph"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "parents": {
+                  "maxItems": 10000,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "dependencies": {
+                  "maxItems": 100000,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "entity",
+                "kind",
+                "digest",
+                "parents",
+                "dependencies"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "signature": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "format",
+          "operationId",
+          "workspace",
+          "epoch",
+          "device",
+          "objects",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "Workspace": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "epoch": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "keyBundle": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "id",
+          "epoch",
+          "keyBundle",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "KeyRotation": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "number",
+            "const": 1
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "workspace": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fromEpoch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "record": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "epoch": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "keyBundle": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "metadata": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "id",
+              "epoch",
+              "keyBundle",
+              "metadata"
+            ],
+            "additionalProperties": false
+          },
+          "device": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "acceptedObjects": {
+            "maxItems": 50000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "signature": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "format",
+          "operationId",
+          "workspace",
+          "fromEpoch",
+          "record",
+          "device",
+          "acceptedObjects",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "WorkspaceCreate": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "epoch": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "keyBundle": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "browserKey": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44,
+            "format": "base64",
+            "contentEncoding": "base64",
+            "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$"
+          },
+          "syncKey": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44,
+            "format": "base64",
+            "contentEncoding": "base64",
+            "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$"
+          },
+          "authority": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id",
+          "epoch",
+          "keyBundle",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "WorkspaceBrowserGrant": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44,
+            "format": "base64",
+            "contentEncoding": "base64",
+            "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "key",
+          "epoch"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

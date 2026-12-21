@@ -6,7 +6,7 @@ Share selected workspace folders between devices while keeping other workspaces 
 
 ## Immutable history and conflict review
 
-Use 1.0.0 or later on every editing device. CQS publishes immutable, hash-verified note states and parent links under notes/<note-id>/history. It uses Git-style history without creating a .git repository, shared index or HEAD. Each installation keeps its accepted copies, recovery journals and keys locally.
+Use 1.1.0 or later on every editing device. CQS publishes immutable, hash-verified note states and parent links under notes/<note-id>/history. It uses Git-style history without creating a .git repository, shared index or HEAD. Each installation keeps its accepted copies, recovery journals and keys locally.
 
 - Saved revisions and attachment dependencies travel through the shared folder. A passive Syncthing relay needs no running CQS instance, and editing devices can work offline.
 - Incoming objects are checked before activation. Missing parents, partial transfers, invalid bytes and locked encrypted records stay pending; repeated scans do not create duplicate history.
@@ -19,11 +19,11 @@ Use 1.0.0 or later on every editing device. CQS publishes immutable, hash-verifi
 
 Install Syncthing and pair the devices using Add Remote Device and their device IDs.
 
-1. On the desktop, open Settings → Files & sync → Workspaces. Enter Phone, choose Create empty workspace, and select a parent outside General’s folder.
+1. On the desktop, open Settings → Workspaces. Enter Phone, choose Create empty workspace, and select a parent outside General’s folder.
 2. In Syncthing, share only the generated Calcite-Workspace-<name>-<UUID> folder. Include cqs-library.json and the complete notes tree. Keep General and the parent directory outside the share. Use Send & Receive on both devices for edits in both directions.
 3. Accept the share on the receiving device using an empty local folder and the same Syncthing folder ID. Wait for the initial transfer to finish, then choose Connect workspace folder in Calcite and select the received root. Do not create another Phone workspace there.
 4. Keep General and Phone active on the desktop. On the other device, choose Phone as the New notes default before deactivating General. Each device has its own active selection and default.
-5. Enable Watch external files and Automatically apply non-conflicting note updates on both devices. Protected workspaces carry encrypted keys: unlock the local vault, then enter the workspace password in Files & sync. Older selective-note keys can still use encrypted key-backup transfer.
+5. Enable Watch external files and Automatically apply non-conflicting note updates on both devices. Protected workspaces carry encrypted keys: unlock the local vault, then enter the workspace password in Workspaces. Older selective-note keys can still use encrypted key-backup transfer.
 
 > Sync the entire notes tree, including attachment manifests, data chunks and any XOR recovery chunks.
 

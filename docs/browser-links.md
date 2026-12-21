@@ -9,7 +9,7 @@ Open License settings, calculations, Notes or Search from your browser, and set 
 The current Windows installer registers CalciteQuickSolve links for your Windows user, including when installing an update. For a fresh setup with no existing app data or link registration, the standalone app registers itself on its first production launch.
 
 1. Put the standalone EXE in its permanent folder and launch it once before using a browser link.
-2. Existing users keep their current registration state when launching a newer standalone EXE. If links are disabled or automatic setup failed, open Settings → General → Desktop and turn on Enable browser links. This change applies immediately, without Save settings.
+2. Existing users keep their current registration state when launching a newer standalone EXE. If links are disabled or automatic setup failed, open Settings → Desktop and turn on Enable browser links. This change applies immediately, without Save settings.
 3. If you move the EXE, open the copy at its new location and choose Repair browser links. Refresh status checks the current registration.
 4. Turn off Enable browser links to disable this copy's registration; it stays off on later app launches. Running the installer registers its copy again. If an older location remains registered, use Disable browser links when it is offered.
 
@@ -79,7 +79,7 @@ Opening License settings preserves the current note and unsaved Settings fields.
 Your browser may ask permission to open CalciteQuickSolve. Canceling that prompt, missing registration or an older app can leave the page unchanged; the website cannot reliably tell which happened.
 
 1. Launch CalciteQuickSolve manually. For activation, go to Settings → License and paste or import the activation from the page.
-2. If your browser reports an unknown protocol, check Settings → General → Desktop → Enable browser links. Enable them if they are off, or choose Repair browser links after moving the EXE. Launching a newer standalone EXE does not automatically enable links for existing users.
+2. If your browser reports an unknown protocol, check Settings → Desktop → Enable browser links. Enable them if they are off, or choose Repair browser links after moving the EXE. Launching a newer standalone EXE does not automatically enable links for existing users.
 3. Use the exact supported scheme, destination and UUID. Malformed links, invalid text encoding and unsupported routes are ignored. The License URL accepts no query, fragment or trailing slash.
 
 [Activate Notes](licensing.md)

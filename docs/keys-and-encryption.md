@@ -33,7 +33,7 @@ A workspace key is a symmetric shared secret, not a public/private keypair. Crea
 
 - Newly created workspaces get a key automatically when your vault exists and is unlocked, including a newly imported workspace. An incoming transferred key is used instead of generating a replacement.
 - If your vault is locked during creation, choose Unlock now or explicitly create without a key. Create the missing key later in Settings → Security → Workspace keys. Without a configured vault, create one first.
-- Connecting an existing folder does not generate a replacement key. For a protected workspace, unlock the existing key in Files & sync.
+- Connecting an existing folder does not generate a replacement key. For a protected workspace, unlock the existing key in Workspaces.
 - In an unprotected workspace, leave some notes plain and choose its workspace key under individual notes’ Encryption & signing controls. Plain notes remain readable with the vault locked.
 - Protect workspace is a separate all-note policy. It encrypts notes, attachments, history, Trash and managed recovery copies, and applies to future writes. Its password wraps the same workspace key into cqs-workspace-vault.json for use on another device.
 

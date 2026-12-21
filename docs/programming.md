@@ -6,7 +6,7 @@ Use the Programmer functions panel beneath Scientific functions, or type the sam
 
 ## Combine and inspect bits
 
-Expand Programmer functions, which starts collapsed beneath Scientific functions. Both panels remember their open state; the up/down controls swap their order. AND, OR, XOR, and NOT work with exact integers. These examples return 8, 14, 6, and 240.
+Expand Programmer functions to work with integers. Use the arrows to move the panel. The examples below return 8, 14, 6 and 240.
 
 ```
 AND(12, 10)
@@ -36,6 +36,8 @@ The Bit width selector offers Auto, 8, 12, 16, 24, 32, 48, 64 and Custom. Custom
 Select the information button beside Programmer functions to see examples on separate lines, followed by guidance on signed operations, optional word sizes, conversions, and exact integer limits.
 
 > Press Escape or click outside the popup to close it. The function panel can stay open while you refer to the examples.
+
+[Browse calculator functions and examples](calculator-functions.md)
 
 ![Open the built-in reference](images/programmer-help.png)
 
@@ -79,3 +81,18 @@ Programmer functions accept exact signed and unsigned 64-bit integers, from −9
 - DEC with an explicit base accepts bases 2 through 36.
 - HEX(2^64-1) returns 0xFFFFFFFFFFFFFFFF; HEX(-1,64) returns the same unsigned word representation.
 - The same engine functions can be used through authorized MCP calculation tools.
+
+<a id="encode"></a>
+
+## Convert text or calculate a digest
+
+In 1.1.0, choose Show all and expand Hashes & encoding. Wrap text in quotes. To separate UTF-8 bytes with commas, pass a comma as the second argument. Use the URL-safe Base64 pair for text that will be part of a web address.
+
+```
+ascii2hex("abc", ",")
+hex2ascii("61,62,63")
+base64urldecode(base64url(">>>???"))
+sha256("abc")
+```
+
+> The first three lines give 61,62,63 then abc then >>>???. The fourth returns a 64-character digest. Use Copy result to keep the whole value.

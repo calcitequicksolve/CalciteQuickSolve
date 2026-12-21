@@ -116,7 +116,7 @@ Open a note and choose Export note to QR code. To receive, choose Import note vi
 
 ## Transfer a workspace
 
-Open Settings → Files & sync → Workspaces. Use the QR icons with up/down arrows beside Rename to send or receive a workspace, or Receive workspace from QR code. Current and archived notes include attachments, tags and labels. Choose whether to include version history and Trash; both are off by default because they can make transfers larger and slower.
+Open Settings → Workspaces. Use the QR icons with up/down arrows beside Rename to send or receive a workspace, or Receive workspace from QR code. Current and archived notes include attachments, tags and labels. Choose whether to include version history and Trash; both are off by default because they can make transfers larger and slower.
 
 > Receive workspace from QR code adds or merges the incoming workspace by ID. The receive icon beside a specific workspace accepts only that same workspace ID; mismatches block import. Renaming does not change the ID. Missing notes stay in place. See the QR transfer guide for encryption, conflict review and troubleshooting.
 

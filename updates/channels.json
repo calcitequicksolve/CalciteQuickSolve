@@ -2,110 +2,78 @@
   "schemaVersion": 1,
   "prod": {
     "schemaVersion": 1,
-    "version": "1.0.0",
-    "releasedOn": "2026-11-02",
+    "version": "1.1.0",
+    "releasedOn": "2026-12-20",
     "channel": "prod",
     "platform": "Windows",
     "architecture": "x64",
     "files": [
       {
-        "signatureStatus": "unsigned",
-        "bytes": 10268069,
-        "filename": "CalciteQuickSolve_1.0.0_x64-setup.exe",
-        "kind": "installer",
-        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcW5WUEFVRnMyQ0J0azE4eWd6M3BtMjVXNjNMSFZPMGhTMHVCL0tjL2RvK0VTNVY0TEp2S2NXckxPMHU2V3FnNEVxbG5QTVZ1T0RXcHlLYnNBTWw3cndJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzNjI1NTcxCWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4wCjFHZUJUTDFVMmFMMi94ekVTdEFjeFpiSnlzZGY0MUo5MytOTnppTjVndnpNTzlsMnNWYWJOcHF2SnBTeldBb2VvRkthR0RKTkhVTk5FMWVuaUh4VUFRPT0K",
-        "sha256": "70ec1dede08feb863cac6c5dcd51ac53daeda3a01c0d008d122099be5892a254",
-        "signerSubject": "",
-        "timestamped": false
-      },
-      {
-        "signatureStatus": "unsigned",
-        "installedSha256": "392a57f856b4173c13aac5e59ec44b5c3a271c5441c79d4c8a55f6383cb9ed67",
-        "bytes": 29918208,
-        "filename": "CalciteQuickSolve-1.0.0.exe",
-        "kind": "portable",
-        "sha256": "bfef266ee33de4b0389183090442a07c2c0aed88e159e02cbae23491abf39977",
-        "signerSubject": "",
-        "timestamped": false
-      }
-    ],
-    "downloadHost": "github",
-    "publishedOn": "2026-11-02",
-    "notes": "# CalciteQuickSolve 1.0.0\n\nThe production release for Windows x64 and Android 11+ ARM64. Download the\ninstaller, standalone EXE or signed APK below. Previous versions have been\nwithdrawn from public download.\n\n- Scientific and programmer calculations, reusable functions and variables,\n  2D/3D graphs, and Markdown notes with attachments, encryption and QR transfers.\n- Immutable, hash-verified history preserves offline branches, attachment data\n  and resolutions. Git-style ancestry works without a synchronized `.git` folder.\n- Complete incoming updates and compatible concurrent edits merge automatically.\n  Open notes refresh while preserving typing, cursor position and selection when\n  possible; CQS explains when a conflict or changed text needs attention.\n- Conflict review shows bordered excerpts and Basic/Advanced choices. A count\n  notification and `!` in History/Search open review. Resolve once and the\n  resolution propagates to other devices, including after restart or unlock.\n- Choose automatic merges, review every incoming change, or use the local/received\n  version with a notification. Both histories remain available. Encryption changes\n  and deletion/edit conflicts require the configured protection/content decision.\n- Tab inserts a literal tab; Shift+Tab removes an adjacent tab. Ctrl+Tab and\n  Ctrl+Shift+Tab move focus. Notes settings can disable tab insertion.\n- Refresh History after syncing, choose a new note’s workspace before first save,\n  and reinitialise or reconnect unavailable workspace folders with confirmation.\n- Android has compact controls, guarded workspace removal and retained-folder\n  imports. Unsupported live disk exports stay hidden.\n- Windows checks the public GitHub repository for production updates by default;\n  beta updates remain opt-in. Website downloads also link directly to GitHub.\n- Website, public repository and offline Help share the updated workflow guides.\n\nKeep Syncthing conflict copies enabled. `maxConflicts=0` removes a recovery layer;\nit is not required for CQS merging. Ordinary file conflicts do not stop Syncthing.\nCQS validates and captures recognized copies, archives them locally and publishes\nthe resolved note and history. Provider permission, disk-space, missing-folder or\nfilename-case problems still need attention in that provider.\n\nWindows executables are Authenticode unsigned; the installer has the CQS updater\nsignature. SHA-256 checksums identify the exact published downloads.\n\nThe signed Android APK keeps the original application ID and signing certificate.\nInstall it over the earlier APK to retain notes, settings, workspace connections\nand local vault keys. Do not uninstall the existing app. The corrected package\nuses optimized, non-debuggable release code and updates 0.1.8 in place.\nThis release does not publish an app to Google Play.\n\nAndroid packaging correction, November 2: the initial 1.0.0 APK mistakenly used\na different identity. It has been replaced with the compatible APK, SHA-256\n`905b1972623be07ae84d44bec6887dcabf0d1574db3415f2ff5569596292b396`.\nWindows downloads are unchanged. If the initial separate 1.0.0 app was installed,\nkeep it until any data created there has been transferred and verified; this\ncorrected APK updates the original app, not that separate installation.\n\n[Website and guides](https://calcitequicksolve.app/) ·\n[Release verification](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/verification-1.0.0.md)\n"
-  },
-  "beta": {
-    "schemaVersion": 1,
-    "version": "1.0.1",
-    "releasedOn": "2026-11-10",
-    "channel": "beta",
-    "platform": "Windows",
-    "architecture": "x64",
-    "files": [
-      {
-        "sha256": "3c860ea6dbc39c6318c20b4acbafccf45b54d61c4b39d8a9be26fd17e042ecc2",
+        "sha256": "9ed94175af35b20c301c70735e7bcdf3dd41489feec544de3639d83be94298a0",
         "kind": "installer",
         "timestamped": false,
-        "filename": "CalciteQuickSolve_1.0.1_x64-setup.exe",
+        "filename": "CalciteQuickSolve_1.1.0_x64-setup.exe",
         "signatureStatus": "unsigned",
         "signerSubject": "",
-        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWdVN0JNdWtmWmZBVW1CUHZmNjB4VzAxc1ZSWVR6WU5KM3VUbzBVQ3RXaDg1WXk2RzZaVFRpdWFpZEFvUmROM1ZCNVh2NFZYdXZHYURsM3lUY1N5ekFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODMyNDIxCWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xCjM0Q29BdnAwTlMwb1h4UVVrR3U0SDZIN3VXcEl5aExQYmFPSkNyNU1rMWtIMFNxeVluRFpDSVNNbUpnZC9hZ0ZiY04yc0JEbUo5ODVSc0JDMjRMSUNRPT0K",
-        "bytes": 23415710
+        "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcW5FVkJxZlhVWGYyRVJLSXRXeHc4ci9Ja2RXMkMva0dQUHUvVVNtdUlveUJCS3M5aURvc3loYlhlRThtRVYweFk2WkFOcHNUcnU3WkxOdERJK3RQRmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM3MDQ5CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4wCkxzaE1QNHZyVUMwYWpYUFNLVlRxeWNCUVFEdmNsR3c4eDkwNHRoZWlJcGhzcnF1dTZNYzVJVVJFVk1hMkVEUlFqem1WNm1SR0g3Rmc4NzNSUXhiakN3PT0K",
+        "bytes": 23400114
       },
       {
-        "sha256": "8fd5dec97e64a89084ebabc996fc0fda6d97bb8771b5e587e4b8a2056f541546",
-        "installedSha256": "ba619725e494ba2f5691be02ec7d9953c5b50ea8dc21bc815af1ed2b90f2073a",
+        "sha256": "4815e841765c7df6c17256299ea6613d3824c9f2dc22723a467ee12c666b4a48",
+        "installedSha256": "302574367773fba099eddbec6f0c505e627d65995b329a7a01ad4ba304f8ba68",
         "kind": "portable",
         "timestamped": false,
-        "filename": "CalciteQuickSolve-1.0.1.exe",
+        "filename": "CalciteQuickSolve-1.1.0.exe",
         "signatureStatus": "unsigned",
         "signerSubject": "",
-        "bytes": 46764544
+        "bytes": 46830592
       },
       {
         "kind": "language",
         "filename": "en-US.json",
-        "bytes": 533617,
-        "sha256": "9e6fbfef40ae64dd313d93b1e4e17e8a8ea793a1fa4dfe044d0896427d402430"
+        "bytes": 534947,
+        "sha256": "d460038e94f147fb7f05b428db6f7e4c2e365a0e1a45f135e95b08d706a73682"
       },
       {
         "kind": "language",
         "filename": "en-AU.json",
-        "bytes": 533869,
-        "sha256": "e8e93b3ca44b1af72a12a6bdd3dd3e9f8a311f7c977ebc37cae291271897556f"
+        "bytes": 535199,
+        "sha256": "c3b80caffa85cb856cee97eaceac66651f48a9c9cfdfef64c9d95c43fb0a0501"
       },
       {
         "kind": "language",
         "filename": "fr-FR.json",
-        "bytes": 648732,
-        "sha256": "532bf4a63d009333314005d4c63c233741498be6135d9a86795c57c1b5c338a7"
+        "bytes": 649626,
+        "sha256": "ca9b677aa651ba7c21e97100eb21d788edfe18c601c4ac247e47d6ad56defd31"
       },
       {
         "kind": "language",
         "filename": "de-DE.json",
-        "bytes": 641924,
-        "sha256": "4d42822d73320108b78aca91613dcc52787feec9b14978cfe14f726dbf56b8ef"
+        "bytes": 643026,
+        "sha256": "0bea6cdbc2ed26d2e802cc67734e8b750e557edcf14f83b79d8dd27efb074c80"
       },
       {
         "kind": "language",
         "filename": "es-ES.json",
-        "bytes": 628468,
-        "sha256": "96cc45c80c8d561c15be3fb3169bf39e7079d71fb8d647498a16ce4aecac6add"
+        "bytes": 629194,
+        "sha256": "7bdbdd215a713e284be180b7a604ab434a06aaac6f108ee441e70096ca0f3ded"
       },
       {
         "kind": "language",
         "filename": "zh-CN.json",
-        "bytes": 510180,
-        "sha256": "6b558609aee5dabc4cfd685060fb46ffe10761da3066caeaca325b041d31b5de"
+        "bytes": 511425,
+        "sha256": "a7d3a5c43a3af9da37d8927a904e5c71cfacaccab3b8baa7c062add4c3d49c91"
       },
       {
         "kind": "language",
         "filename": "ja-JP.json",
-        "bytes": 688476,
-        "sha256": "c65c87e88ca845220d428a7a339ff66c485518b219c359c1f269c827fbe6eb9e"
+        "bytes": 689779,
+        "sha256": "309bb38bcfe45a839513103efe8b2257e3ce61930c5075a434e426c0e786cbbd"
       }
     ],
     "downloadHost": "github",
     "publishedOn": "2026-12-21",
-    "notes": "# CalciteQuickSolve 1.0.1 Beta\n\nWindows, Android and the self-hosted server stay on 1.0.1 Beta. Update all\nthree before using protected note sync.\n\n## Changes in this beta\n\n- Animate curves and surfaces with `t` for elapsed seconds. Try `sin(x-2*pi*t)` in RAD. Play, pause, restart and adjust speed on the graph. The clock repeats every 60 seconds by default. Choose a loop of 1 to 3600 seconds in Settings → Calc. The graph guide includes five examples.\n- Tap a calculation ID to copy it. In History, find the ID beside Cancel and Save in the details window. On narrow screens, press and hold **Copy ID** to see the full ID. If space is tight, the control moves below both buttons.\n- Fixed a mobile issue where reopening History quickly could close it again.\n- In History, use the tag icon beside the star to add a searchable label, tags or a short comment to a calculation. A filled tag marks entries with details. Saving a recalled calculation creates a new entry with its own copy of those details.\n- Graph ranges take up less space. On narrow screens, the expanded graph toolbar now wraps above the legend so you can read each curve’s label.\n- Type `toupper(sha256(\"abc\"))` for an uppercase digest or `tolower(HEX(255))` for `0xff`. Both functions work with text and nested calculations.\n- Preview Mermaid diagrams offline in Markdown notes and search results. Select a diagram to zoom or pan, copy its source, or save it as SVG or PNG. Open Settings → Help & Docs → Mermaid diagrams in notes for a paste-ready example.\n- Search results now have space between cards and a separate favorite star inside each card. Pinning a result keeps the current preview selected.\n- Action buttons now use the raised keycap design. Toggle buttons keep their existing state bars across all four visual styles in light and dark mode.\n- Choose Australian English, Simplified Chinese, French, German, Spanish or Japanese in Settings → General. US English remains available. Calculator keys and expression syntax stay in English. Translated interface text and offline guides are available for review.\n- Search 200 calculator keys, pin and reorder function sections, or open the reference for 267 examples. Calculator windows share input and word wrap. Matching brackets and error locations are highlighted.\n- Work with hashes, encodings, statistics, matrices, machine learning and signal processing. Text functions can take calculated values as input.\n- Notes have more English name suggestions, clearer revision details and a steadier editor during saves. The license removal action identifies the device it affects.\n- On Android, drag below a note to resize the editor. The compact calculator keeps four keys per row. The mobile app omits the desktop executable path and MCP controls.\n\n## Sync and workspaces\n\n- Settings → Sync lists first syncs at the top on Windows and Android.\n  Review workspace sync takes you to the list. Each row identifies the\n  server and workspace and shows what to do next.\n- Save server saves the connection and closes the editor. Discard changes\n  asks before dropping edits. Use Workspaces to select local or remote\n  workspaces for an existing server.\n- The server shows the result of preapproval below the button. Start\n  the first sync on each requesting device after approval.\n- Ordinary workspaces can sync with server sign-in. Authorized read/write\n  sync clients and the server can open ordinary content. Existing protected\n  workspaces retain their keys.\n- Native vaults replicate protected history and attachments as encrypted\n  records. Enroll matching vault keys on each native device. Optional\n  workspace and note passwords are required again after a vault lock.\n  Previously shared plain copies can remain readable.\n\n## Installing this refresh\n\nThe Linux amd64 image is available as `slyke/calcitequicksolve-server:beta`.\nPull the image again to get this build. If you already have the 1.0.1 Beta,\nrun the new installer or install the new APK over the existing app.\nThe Windows installer carries\nthe CQS updater signature. The ARM64 Android Beta uses the existing CQS\nBeta signing identity.\n\n[Server guide](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/hosted-server/README.md) ·\n[Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/languages.md) ·\n[Settings index](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/main/docs/settings-index.csv)\n"
-  }
+    "notes": "# CalciteQuickSolve 1.1.0\n\nThis release brings animated graphs, searchable calculations, offline diagrams and a self-hosted web app to CalciteQuickSolve. For protected workspace sync, update the server and all editing devices together.\n\n## Calculator and graphs\n\n- Search all 200 keys by name, purpose or example, including keys in hidden sections. Pin and reorder sections. Each information panel links to its section in the [function guide](https://calcitequicksolve.app/docs/calculator-functions/), with 267 worked examples across the guide.\n- Combine calculations with hashes and encodings. Try `toupper(sha256(\"abc\"))` for an uppercase digest or `tolower(HEX(255))` for `0xff`. Explore matrices, statistics, machine learning and signal processing.\n- Open one resizable calculator pop-out on Windows or in the browser. It shares the expression and word wrap with the main window. Bracket pairs and error locations are highlighted as you type.\n- In RAD, try `sin(x-2*pi*t)` for a traveling wave or `sin(sqrt(x^2+y^2)-t)` for ripples. Playback pauses offscreen. Change the speed, pause or restart on the graph. **Settings → Calc → Graph loop (seconds)** accepts 1 to 3600 seconds and defaults to 60. The 3D view keeps its camera during playback, even when you release the mouse outside the plot.\n- Compact graph ranges leave more room for curves. The toolbar stays clear of the legend on narrow screens.\n\n## History, notes and languages\n\n- Use the tag icon beside a saved calculation to edit its label, tags or comment. Search those details or filter them in Advanced search. Recalling and saving creates an independent copy. Tap the ID to copy it, or hold **Copy ID** on a small screen to see the full value.\n- Search results have separate favorite controls. Action buttons and toggles are easier to distinguish in each theme. History has compact search and refresh controls and stays open when reopened quickly on Android.\n- Write Mermaid diagrams in fenced Markdown blocks. Preview, enlarge, copy or export them offline. See **Settings → Help & Docs → Mermaid diagrams in notes** for an example.\n- Review note revisions with clearer timestamps and metadata. The editor stays steadier during saves. Generated English names have more variety. License removal identifies the affected device.\n- Choose US or Australian English, Simplified Chinese, French, German, Spanish or Japanese under **Settings → General**. Calculator names and syntax stay in English.\n- Android includes a launch fix, a more compact four-column calculator and a resizable note editor. Desktop-only executable path and MCP controls stay off mobile.\n\n## Hosted server and sync\n\n- New calculations and graphs follow the default workspace for notes. Open **History**, select the tag beside a calculation, then choose a different **Workspace** in **Calculation details**. **Move** keeps the ID. **Copy** creates a new ID with independent details and graph settings.\n- To sync calculator history on Windows and Android, open **Settings → Sync → Edit** on the saved server. Enable **Sync saved calculations and graphs** for each linked workspace on both devices. Variables and functions have a separate, single sync destination. Folder sync alone leaves calculator history on each device.\n- Calculations inherit workspace protection. Moving or copying to an unprotected workspace makes the destination readable without a vault password. The dialog warns you before you confirm.\n- Open the web app at `/calc`, `/notes` or `/settings/api`. Browse notes from active workspaces and import an individual note by QR. Set a server display name and review its connection details.\n- Mount the signed activation file, set `license.file` and restart the server to enable Notes. Without a valid activation the calculator remains available. Configure `publicAliases` for additional HTTPS origins and register each origin’s OAuth callback.\n- In **Settings → API**, review requesting clients and workspace approvals. Rejected clients can retry. After approval, start the first sync on each device. Windows and Android list pending first syncs under **Settings → Sync**.\n- Select workspaces per server. Peer links support custom headers, native OAuth and catch-up after a disconnect. Removing a workspace from a server keeps the other copies. Reintroducing it requires approval and another first sync.\n- Server sign-in opens ordinary workspaces. Enroll matching vault keys on native devices for protected history and attachments. With a separate client-held vault password, the server can relay encrypted records without opening them. Server sign-in alone allows the server to unlock the workspace. Previously shared plain copies can remain readable. Before rotating keys, sync replicas and pause edits and mirroring. Rotate at the origin, then let the new keys propagate.\n\n## Install or update\n\nInstall over the existing Windows app or Android 11+ ARM64 APK to retain local data. The Windows installer carries the CalciteQuickSolve updater signature. The EXE files have no Windows Authenticode signature. Android retains the original application ID and signing certificate.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.0`. See the [server setup and deployment guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.0/docs/hosted-server) for Compose, activation and backup instructions.\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.0) · [User guides](https://calcitequicksolve.app/docs/) · [Languages](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.0/docs/languages.md)\n"
+  },
+  "beta": null
 }

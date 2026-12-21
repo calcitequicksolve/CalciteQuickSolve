@@ -6,13 +6,35 @@ Use live results, saved variables, and your own functions to keep repetitive wor
 
 ## Write an expression
 
-Enter a numerical expression in the calculator. Results appear as you type; Enter saves the calculation to History and clears the input. Use Ctrl + L to clear the current expression without saving. Parentheses make the intended order explicit.
+Type an expression to see the result as you go. Enter or Save adds it to History and clears the input. Ctrl + L clears the expression without saving. Parentheses make the intended order explicit.
+
+In History, select the tag icon beside the star to add a label, tags or a short comment. A filled icon means the calculation has details. Search for any of these words in History, or use the label, tag and text filters in Advanced Search. Recalling and saving a calculation creates a new entry with its own copy of the details.
 
 ```
 125 * 24
 (125 + 75) / 4
 sqrt(144)
 ```
+
+<a id="panels"></a>
+
+## Find a function
+
+In 1.1.0, Scientific and Programmer start visible. Show all reveals the other groups and keeps your open and closed sections as they were. Use Always show to keep a group visible when you choose Hide functions. The arrows move a group up or down.
+
+- Open the magnifying glass by the function panels. Search includes hidden groups, button names and descriptions. Try sine for sin, cos and their inverse and hyperbolic forms. Try rnd for rand and randi.
+- A brighter border marks each match. Clear the search to restore your previous view. Hover over a button or hold it on a touch screen for an example. The information button explains the group.
+
+[Browse calculator functions and examples](calculator-functions.md)
+
+<a id="pop-out"></a>
+
+## Give a long expression more room
+
+Use Word wrap to read long expressions without scrolling sideways. Where the pop-out arrow is available, select it for a resizable calculator. Both windows share the expression, result, angle mode and wrap setting. Selecting the arrow again returns to the same window.
+
+- Select part of the expression in the pop-out and click a function in the main window to apply it to the selection. Use Show steps, Save or the copy controls in either window.
+- Put the cursor beside a bracket to see its partner. Between two brackets, the two pairs use different colors. When Calc can locate an error, it marks the offending input.
 
 <a id="scientific"></a>
 
@@ -40,7 +62,7 @@ Prefix a variable name with $. Save each definition separately, or separate stat
 
 - Variable names start with $ followed by a letter or underscore, then letters, digits, or underscores.
 - Click a saved name in the sidebar to insert it, or its value to edit the definition.
-- Built-in constants such as pi and ans, and graph coordinates x and y, stay bare.
+- Write pi, ans, graph coordinates x and y, and elapsed time t without a $ prefix.
 
 ```
 $rate = 85
@@ -85,6 +107,18 @@ Use ans for the most recent result, recall an expression from history, or copy a
 - Copy link creates an internal reference to that saved calculation. The record must exist in the workspace where you open the link.
 
 ![Reuse a result](images/saved-calculation.png)
+
+<a id="calculation-workspaces"></a>
+
+## Move or copy a saved calculation
+
+New calculations and saved graphs use the default save workspace you choose in Settings → Workspaces. Changing the default leaves existing saves in place. History and search show calculations from active, unlocked workspaces.
+
+- In History, choose the tag icon beside the star. In Calculation details, choose another workspace. Unlock a protected destination first.
+- Move keeps the original ID and existing links. Copy leaves the original intact and creates a new ID. The result, label, tags, comment and saved graph view travel together. Edits to a copy are independent.
+- For server sync on Windows and Android, open Settings → Sync and edit the saved server. Enable Sync saved calculations and graphs for each workspace on both devices. Variables and functions use one separately selected workspace. A move does not copy their definitions.
+- Folder sync alone does not transfer calculations. A calculation link works on another device once the matching record is available there.
+- Whole-workspace encryption protects the saved calculations and graphs in that workspace. There is no separate password for a calculation. An ordinary destination holds a plain copy. Workspace names, file metadata, calculator variables and ordinary exports can remain readable. Earlier copies and backups are unchanged.
 
 <a id="sequences"></a>
 

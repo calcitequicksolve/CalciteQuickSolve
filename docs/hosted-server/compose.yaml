@@ -1,6 +1,6 @@
 services:
   cqs:
-    image: slyke/calcitequicksolve-server:v1.0.3@sha256:53726285d0dec2d915835fe36b6ca464405ee77a6ffd0d10506d7a5bacc8215f
+    image: slyke/calcitequicksolve-server:v1.1.0
     restart: unless-stopped
     env_file: ./server.env
     ports:

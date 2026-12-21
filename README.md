@@ -15,37 +15,67 @@ and release-specific technical details.
 
 ## Latest release
 
-**[1.0.0](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.0.0)**
-is the production release, including note history, automatic merging and conflict review.
-Previous versions have been withdrawn from public download.
+**[1.1.0](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.0)**
+adds animated graphs, searchable calculations, offline Mermaid diagrams and a self-hosted web app.
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.0.0/CalciteQuickSolve_1.0.0_x64-setup.exe) · [Standalone EXE](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.0.0/CalciteQuickSolve-1.0.0.exe) |
-| Android 11+, ARM64 | [Signed APK](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.0.0/CalciteQuickSolve-1.0.0-android-arm64.apk) |
+| Windows x64 | [Installer](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.0/CalciteQuickSolve_1.1.0_x64-setup.exe) · [Standalone EXE](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.0/CalciteQuickSolve-1.1.0.exe) |
+| Android 11+, ARM64 | [Signed APK](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.0/CalciteQuickSolve-1.1.0-android-arm64.apk) |
 
-[Release notes](release-notes/1.0.0.md) ·
-[SHA-256 checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.0.0/SHA256SUMS.txt) ·
+[Release notes](release-notes/1.1.0.md) ·
+[SHA-256 checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.0/SHA256SUMS.txt) ·
 [All releases](https://github.com/calcitequicksolve/CalciteQuickSolve/releases)
 
-## Beta
-
-Version 1.0.1 Beta has refreshed builds for Windows, Android and the server.
-It fixes Android launch and updates workspace sync, connection setup and API
-administration.
-[1.0.1 Beta downloads](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.0.1) ·
-[Docker and Compose quickstart](docs/hosted-server/README.md)
+For Linux amd64, see [Install the hosted server](docs/hosted-server/README.md).
 
 ## Documentation
 
-The website has the main product guides. Copies are available here and offline
-in the app's Settings → Help & Docs:
+Open **Settings → Help & Docs** for offline help. The [website](https://calcitequicksolve.app/docs/)
+also offers guides in seven languages.
 
-- [Getting started](docs/getting-started.md) and [calculations](docs/calculations.md)
-- [Notes](docs/notes.md) and [attachments](docs/note-files.md)
-- [Workspaces and synchronization](docs/sync.md), including the [Syncthing example](docs/syncthing.md)
-- [Keys and encryption](docs/keys-and-encryption.md) and [backups](docs/security-and-backups.md)
-- [1.0.0 release verification](docs/verification-1.0.0.md) and the [pre-release synchronization audit](docs/verification-0.1.8.md), with tested scenarios and practical limits
+### Calculator
+
+- [Getting started](docs/getting-started.md)
+- [Calculations](docs/calculations.md)
+- [Calculator functions](docs/calculator-functions.md)
+- [Graphs](docs/graphs.md)
+- [Programming functions](docs/programming.md)
+
+### Notes
+
+- [Notes](docs/notes.md)
+- [Mermaid diagrams in notes](docs/mermaid.md)
+- [Search & embeddings](docs/search.md)
+- [Files & attachments](docs/note-files.md)
+- [Live & encrypted exports](docs/note-exports.md)
+- [QR transfers](docs/qr-transfers.md)
+
+### Sync and security
+
+- [Connect to a CQS server](docs/server-connections.md)
+- [Library folders & sync](docs/sync.md)
+- [Library folders and external synchronization](docs/library-setup.md)
+- [Syncthing example](docs/syncthing.md)
+- [Keys & encryption](docs/keys-and-encryption.md)
+- [Security & backups](docs/security-and-backups.md)
+
+### Setup and tools
+
+- [Android](docs/android.md)
+- [Notes & licensing](docs/licensing.md)
+- [Browser links](docs/browser-links.md)
+- [Browser links and Windows tray controls](docs/browser-links-and-tray.md)
+- [Connect an MCP client](docs/mcp.md)
+
+- [Language files](docs/languages.md)
+- [Settings index](docs/settings-index.csv)
+
+### Earlier verification reports
+
+[1.0.0 release verification](docs/verification-1.0.0.md) and the
+[0.1.8 synchronization audit](docs/verification-0.1.8.md) describe the
+tested scenarios and limitations of those versions.
 
 ## Issues and suggestions
 

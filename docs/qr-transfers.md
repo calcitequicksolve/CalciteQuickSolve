@@ -50,7 +50,7 @@ On desktop, choose Import note via QR in the main Notes or Quick Notes header. I
 
 ## Transfer a workspace
 
-Open Settings → Files & sync → Workspaces. Create, Connect and Receive are different actions: Create starts an empty workspace; Connect opens an existing folder; Receive imports a QR transfer.
+Open Settings → Workspaces. Create, Connect and Receive are different actions: Create starts an empty workspace; Connect opens an existing folder; Receive imports a QR transfer.
 
 - Notes absent from the transfer are not deleted.
 - Transfer workspace key includes only this workspace’s password-encrypted shared key. A mixed workspace stays mixed; including the key does not turn on whole-workspace protection. Protected workspaces also carry their storage-protection bundle. Sharing requires an unlocked vault and a nonempty transfer password, including biometric-only vaults. Device vault master keys, private identities, settings and search indexes are excluded.
@@ -74,7 +74,7 @@ Open Settings → Files & sync → Workspaces. Create, Connect and Receive are d
 Transfer encryption and note storage encryption are separate choices. A workspace can have a dedicated shared key for QR transfers and optional note encryption without protecting every note. Every receiver needs an unlocked local vault. Sharing the workspace key itself requires Password encryption.
 
 - Passwords are not saved. Selecting Encrypted transfer on the receiver rejects plaintext input for that session.
-- Require encrypted QR transfers in Files & sync is off by default. It rejects plaintext transfers on this device and also requires an unlocked sender vault. Receiver vault setup and unlock are always required.
+- Require encrypted QR transfers in Workspaces is off by default. It rejects plaintext transfers on this device and also requires an unlocked sender vault. Receiver vault setup and unlock are always required.
 - Once a vault exists, unlock it to change that device-wide requirement in either direction.
 - A QR transfer password protects this transfer, including its additional workspace-key envelope. It neither replaces nor changes the workspace password or either device’s local master password.
 

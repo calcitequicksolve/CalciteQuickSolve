@@ -47,7 +47,7 @@ When the activation page says Your activation is ready, choose Copy activation o
 calcitequicksolve://settings/license
 ```
 
-> The link contains no purchase key, activation token or customer details. Browsers cannot reliably tell whether the app is installed. Launch a standalone download once to complete first-start setup; existing users can enable or repair links under Settings → General → Desktop. If your build is older or registration is missing, the manual activation steps remain available.
+> The link contains no purchase key, activation token or customer details. Browsers cannot reliably tell whether the app is installed. Launch a standalone download once to complete first-start setup; existing users can enable or repair links under Settings → Desktop. If your build is older or registration is missing, the manual activation steps remain available.
 
 [Set up and troubleshoot browser links](browser-links.md)
 

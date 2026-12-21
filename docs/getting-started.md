@@ -20,7 +20,7 @@ Download and launch the Windows desktop app from the home page or Releases page.
 
 Keep your notes in General, or create separate workspace folders for different projects and devices.
 
-- Open Settings → Files & sync → Workspaces to create or connect a workspace. Activate one or more and choose the New notes default.
+- Open Settings → Workspaces to create or connect a workspace. Activate one or more and choose the New notes default.
 - Share only the complete workspace folders you want on another device using your sync tool. Keep files available offline.
 - The workspace bubble beside a note’s byte count shows where it belongs. Choosing a folder does not start the Notes trial.
 
@@ -38,7 +38,7 @@ Press Ctrl + Alt + Space to open the small calculator from your desktop. Press E
 - Ctrl + Shift + C copies the result.
 - The arrow keys recall earlier expressions; Ctrl + L clears the input.
 
-> On a fresh installation, the first launch enables Start with Windows so the app starts in the tray when you sign in. Change it in Settings → General → Desktop and save your settings. Existing users keep their saved choice. With startup off, open CalciteQuickSolve manually before using global shortcuts. Closing the window keeps the app in the tray; Quit stops the shortcuts.
+> On a fresh installation, the first launch enables Start with Windows so the app starts in the tray when you sign in. Change it in Settings → Desktop and save your settings. Existing users keep their saved choice. With startup off, open CalciteQuickSolve manually before using global shortcuts. Closing the window keeps the app in the tray; Quit stops the shortcuts.
 
 ![Keep Quick Calc nearby](images/quick-calculation.png)
 
@@ -46,7 +46,7 @@ Press Ctrl + Alt + Space to open the small calculator from your desktop. Press E
 
 ## Choose what a tray click does
 
-Open Settings → General → Desktop and set Tray left-click, then choose Save. Right-click always opens the tray menu.
+Open Settings → Desktop and set Tray left-click, then choose Save. Right-click always opens the tray menu.
 
 | Left-click choice | What opens |
 | --- | --- |
@@ -79,7 +79,7 @@ On Windows, Settings → Updates checks the public CalciteQuickSolve GitHub repo
 
 - Installed copies can choose Install now and reopen or Update on next restart. Update automatically downloads an eligible update in the background and installs it at the next app launch.
 - Standalone copies check GitHub for updates and open GitHub Releases to download a replacement EXE.
-- Update to betas is off by default. Turn it on, then click Check for updates to test beta releases. Beta users also receive newer production releases. Changing this option cancels queued updates; turning it off never downgrades the app. Older builds that still use the website need a one-time manual installation of 1.0.0 to switch to GitHub.
+- Update to betas is off by default. Turn it on, then click Check for updates to test beta releases. Beta users also receive newer production releases. Changing this option cancels queued updates; turning it off never downgrades the app. Older builds that still use the website need a one-time manual installation of 1.1.0 to switch to GitHub.
 - Turning off Enable updates stops checks, downloads, queued installation, and notifications. Automatic checks and notifications can also be controlled separately.
 - Dismiss hides the current version's update notice until a newer version is found; the release remains visible in Settings.
 - Closing the main window leaves the app running in the tray. A queued update waits until you quit and launch the app again.

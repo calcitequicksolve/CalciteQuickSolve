@@ -24,7 +24,16 @@ Switch to Notes and choose New empty note (plus) in the main app or Quick Notes 
 
 ## Save and organize
 
-Autosave keeps edits moving; watch the save status before closing the app. Manual-save workflows also retain draft recovery. Tags, labels, and pins make a growing notebook easier to navigate.
+Saved means the note is stored on this device. For connected workspaces, Synced means the servers have acknowledged the saved revision. Other devices still need to download it. Sending and Receiving count the items in the current transfer, including file parts. If a connection fails, check the server and choose Retry sync. Use tags, labels and pins to organize notes.
+
+<a id="revisions"></a>
+
+## Read a previous revision
+
+Open Note options and choose Version history. A checkpoint keeps a saved version for later review. Choose a revision to inspect the text inside its border and check the timestamps, format and attachment list separately.
+
+- Local edit and Remote edit describe where a change originated relative to this device. A revision can have no label when the origin is unknown.
+- Reviewing a revision leaves your current text in place. Check the selected revision and its attachments before confirming a restore.
 
 <a id="workspaces"></a>
 
@@ -42,7 +51,7 @@ The workspace bubble beside the byte count identifies the note’s destination o
 
 ## Reopen separate note windows after startup
 
-Open Settings → General → Desktop, enable Reopen popped-out notes on startup, and save settings. This option is off by default.
+Open Settings → Desktop, enable Reopen popped-out notes on startup, and save settings. This option is off by default.
 
 - Leave the note windows you want to restore open when quitting the app or shutting down the PC. Closing an individual note window removes it from the next restoration. Notes also reopen when the app starts in the background; Start with Windows separately controls automatic launch when signing in.
 - The app remembers each window's last saved size, position and maximized state. If its monitor is unavailable, it fits the window to an available monitor.
@@ -141,10 +150,10 @@ Send a note or an entire workspace through a repeating sequence of QR codes. Bot
 - Workspace transfers include current and archived notes, attachments, tags and labels. History and Trash are optional. Protected workspace keys travel encrypted; local vault master keys, device credentials, settings and search indexes are excluded.
 - QR import preserves note IDs and can update an existing note. Missing notes are not deleted. Conflicts require review and preserve versions as checkpoints.
 - Every receiver needs a configured, unlocked vault. New notes from encrypted QR transfers are encrypted on the receiving device; existing local protection is retained. Protected workspaces carry their own encrypted key.
-- Files & sync can require encrypted QR transfers. Receiving always requires an unlocked local vault. Auto-lock pauses through transfer and review, then restarts when you finish or cancel.
+- Workspaces can require encrypted QR transfers. Receiving always requires an unlocked local vault. Auto-lock pauses through transfer and review, then restarts when you finish or cancel.
 - Receiving stops the camera when the transfer completes, closes, fails, or the vault locks.
 
-1. In full Notes, choose Export note to QR code. To receive a note, choose Import note via QR in the main app or Quick Notes header. For a workspace, use the send/receive QR icons in Settings → Files & sync → Workspaces.
+1. In full Notes, choose Export note to QR code. To receive a note, choose Import note via QR in the main app or Quick Notes header. For a workspace, use the send/receive QR icons in Settings → Workspaces.
 2. Choose Encrypt transfer to protect it with a transfer password, or choose Vault when available and select a shared key or recipient. The receiver needs the same transfer password or the matching vault key.
 3. On the receiver, select a camera and choose Begin. Keep the sender’s QR display in view until the transfer completes. Resize the transfer window or adjust the frame size and speed if scanning is slow.
 4. Review the validated notes and any conflicts before importing. Confirm completion on the receiving device, then choose Done on the sender. The sender repeats the QR cycle until you stop it.

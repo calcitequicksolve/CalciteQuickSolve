@@ -1,6 +1,6 @@
 # CalciteQuickSolve hosted server
 
-Server and shared WUI for **1.0.1 Beta**. The service runs unattended. The WUI
+Server and shared WUI for **1.1.0**. The service runs unattended. The WUI
 opens workspaces with server sign-in and supports a separate vault password
 per workspace. Native connections resume using their device-local keys.
 
@@ -26,57 +26,44 @@ workspaces use a shared vault password. The hosted WUI
 is part of the paid self-hosted distribution; native licensing is unchanged.
 Licensing services and PHP signing remain in Website/signing.
 
-## Build and run
+## Run with Docker Compose
 
-Build from the parent workspace containing the private Core and Server checkouts:
+Use the Linux amd64 image `slyke/calcitequicksolve-server:v1.1.0`. For an
+upgrade, back up the current installation and keep the existing configuration,
+data volume and Compose project name. Change the image tag, then run
+`docker compose pull` and `docker compose up -d` in that project.
 
-```sh
-docker build -f server/Dockerfile -t calcitequicksolve-server:1.0.1-local .
-```
+For a new server, create a private directory outside any Git checkout.
 
-For Podman, pass the Server ignore rules explicitly when building from the
-parent workspace.
+1. Download [compose.yaml](compose.yaml) into that directory and save
+   [config.example.json5](config.example.json5) beside it as `config.json5`.
+2. Create a verifier for the initial `owner` account. Enter the password
+   on standard input and end input. Keep the password out of command arguments.
 
-```sh
-podman build --ignorefile server/Dockerfile.dockerignore --platform linux/amd64 \
-  -f server/Dockerfile -t calcitequicksolve-server:1.0.1-local .
-```
+   ```sh
+   docker run --rm -i slyke/calcitequicksolve-server:v1.1.0 hash-password
+   ```
 
-The build compiles the shared Rust history engine to WASM, builds the Svelte WUI,
-and creates a Linux server executable using Node SEA and V8 code cache. The
-runtime image runs that executable as UID/GID 1000. It contains built WUI assets,
-PostgreSQL backup utilities and dependency notices. It has no server source tree,
-`node_modules`, separate Node interpreter, compiler or source maps. Browser
-JavaScript is an intentional WUI asset. Executable packaging is not DRM.
+3. Create `server.env` beside the Compose file. Use the public address of
+   this instance and replace the placeholder with the complete verifier.
+   Keep the single quotes so Compose preserves any dollar signs.
 
-`scripts/build-image.mjs --release` verifies the pinned, clean Core checkout and
-supplies Server/Core build hashes. Intermediate images stay local; building does
-not publish a release or push an image. For a standalone binary on the current
-OS/architecture, use Node 24.14+ and run `npm ci && npm run build`. Supply built
-WUI assets through `uiRoot` and compatible PostgreSQL backup tools separately
-outside Docker. The image includes PostgreSQL 17 utilities; newer database
-servers need matching or newer dump/restore utilities.
+   ```dotenv
+   CQS_PUBLIC_BASE_URL=https://cqs.example.com
+   CQS_OWNER_PASSWORD_HASH='REPLACE_WITH_VERIFIER'
+   ```
 
-Keep live config, credentials and data outside every repository. Copy
-`config.container.example.json5` to an external `/etc/cqs/config.json5`. Set
-`CQS_PUBLIC_BASE_URL` and create `CQS_OWNER_PASSWORD_HASH` using stdin:
+4. Save the signed Notes activation as `server.activation` alongside the
+   configuration. The container runs as UID and GID 1000. Make its two
+   mounted files readable by that user and restrict access to the host files.
+5. Run `docker compose up -d`. The example binds the HTTP listener to host
+   loopback on port 8788. For remote access, forward the public HTTPS address
+   through a TLS reverse proxy. Sign in as `owner` and check **Settings → License**.
 
-```sh
-docker run --rm -i calcitequicksolve-server:1.0.1-local hash-password
-```
-
-Enter the password, then end input. Store only the scrypt verifier; keep plaintext
-passwords out of command arguments and repositories. Configure allowed users and
-authentication methods, then run `docker compose up -d` from Server.
-The optional environment file defaults to `/etc/cqs/server.env`; override its
-location with `CQS_ENV_FILE`. Never create live `.env` files inside a repository.
-
-The Compose example binds 8788 to host loopback, mounts `/config` read-only,
-persists `/data`, uses a read-only root filesystem and drops capabilities. Put a
-TLS reverse proxy in front for remote access. Provision new application
-directories for UID/GID 1000 without changing unrelated shared storage. A
-writable configuration directory permits validated WUI listener changes;
-read-only configurations remain externally managed.
+The example mounts the configuration read-only, persists `/data` and drops
+Linux capabilities. Apply configuration file changes on the host. For Kubernetes,
+use the [secret template](kubernetes-license.yaml) and mount its `activation`
+entry at `/run/secrets/cqs/activation`. Keep populated secrets out of source control.
 
 `CQS_CONFIG` selects a JSON5 file. Relative paths resolve from its directory.
 Whole values such as `'${CQS_DATABASE_URL}'` reference environment variables
@@ -86,7 +73,7 @@ Secrets are masked in settings/discovery and excluded from ordinary logs.
 
 ## NFS and PostgreSQL
 
-Use `config.postgres.example.json5` when `/data` lives on NFS. Immutable encrypted
+Use PostgreSQL when `/data` lives on NFS. Immutable encrypted
 blobs and provider files may use NFS; PostgreSQL stores metadata. The filesystem
 must support durable fsync, atomic same-directory rename and hard links. Failed
 persistence prevents acknowledgement. Run **one application replica per tenant
@@ -99,19 +86,17 @@ absolute path on a separate local volume while keeping blobs on NFS. Unusual
 drivers can hide a remote backend from detection; preserve this storage rule.
 See [SQLite's WAL requirements](https://www.sqlite.org/wal.html).
 
-For the optional PostgreSQL example, copy the PostgreSQL config, set
-`CQS_DATABASE_URL` for its non-superuser `cqs` role (URL-encode password characters),
-`CQS_DATABASE_PASSWORD`, `CQS_POSTGRES_ADMIN_PASSWORD` and `CQS_DATA_DIRECTORY`:
+For an external PostgreSQL database, set `CQS_DATABASE_URL` in `server.env`
+to the connection URL for the application role. Replace the SQLite setting
+in `config.json5` with this entry.
 
-```sh
-docker compose --env-file /etc/cqs/server.env -f compose.yaml -f compose.postgres.yaml up -d
+```json5
+database: { engine: 'postgres', url: '${CQS_DATABASE_URL}', poolSize: 8 },
 ```
 
-The database has a separate persistent volume, no published port and an
-application role created by `deploy/postgres-init.sql`. External PostgreSQL is
-also supported. `database.caFile` enables verified TLS with your PostgreSQL CA.
-Changing the backend of existing data requires a verified migration; changing a
-configuration field does not migrate it.
+Use `database.caFile` for the mounted PostgreSQL CA file when required.
+The image includes PostgreSQL 17 backup utilities. Verify backup and restore
+compatibility before adopting a newer database version.
 
 ## License activation
 
@@ -312,14 +297,34 @@ link’s **Connection headers** section when a gateway credential changes.
 
 To let a peer’s WUI open a sign-in-only workspace, explicitly share server
 sign-in access with that peer. Rotate keys at the workspace’s originating
-server. For this beta, synchronize all replicas and pause edits and mirroring
+server. Synchronize all replicas and pause edits and mirroring
 before rotating. Allow the new key epoch to propagate before resuming edits
 on the replicas.
+
+## Saved calculations and workspace sync
+
+New calculations and graphs use the default save workspace. Open **History**,
+select the tag icon beside the star, then choose the destination under
+**Calculation details → Workspace**. **Move** keeps the calculation ID.
+**Copy** creates an independent record with a new ID. A protected destination
+must be unlocked. Moving to an ordinary workspace stores the record in the clear
+on the native device. Existing exports, earlier revisions and backups can remain.
+
+On Windows and Android, use **Settings → Sync → Edit** on the saved server
+and select **Sync saved calculations and graphs** under each linked workspace.
+Variables and functions have their own single workspace selection.
+Keep clients on 1.1.0 or later for workspace-aware calculation sync.
+Folder synchronization alone does not transfer saved calculations.
+
+A server can store and relay protected notes and attachments without holding
+the workspace key. Choose **Separate vault password** and leave access via
+server sign-in disabled for that workspace. An explicitly authorized MCP
+content agent can return readable content while unlocked.
 
 ## Active workspaces and vault keys
 
 Open **Workspaces** and activate the workspaces whose notes you want to see
-together. Choose **Default save workspace** for new notes. Each note keeps its
+together. Choose **Default save workspace** for new notes and calculations. Each note keeps its
 workspace, history and attachments. The WUI remembers the active selection
 across reloads. Deactivating a workspace hides its notes from the combined
 view. Open workspaces can continue syncing in that tab until locked or closed.
@@ -437,24 +442,9 @@ path and database checks. Listener changes validate before a confirmed restart
 and roll back the original configuration on failed startup. Database/data-root
 changes require offline migration. Apply proxy limits as well as app limits.
 
-## Verification
+## Check the installation
 
-```sh
-npm test
-node scripts/test-postgres.mjs
-node scripts/test-syncthing.mjs
-node scripts/generate-contract.mjs --check
-node tests/browser.mjs
-node scripts/test-image.mjs
-CQS_TEST_IMAGE_DATABASE=postgres node scripts/test-image.mjs
-```
-
-Set `CQS_TEST_ACTIVATION_FILE` to a signed activation file for packaged
-signed-publication and WebSocket tests.
-The image test checks the activation gate by default.
-
-Tests use disposable containers, fresh browser profiles and synthetic notes;
-never production profiles or Syncthing folders. Core native tests use
-`--test-threads=1`. See `docs/release-readiness-1.1.0.md` for actual results and
-limits. The [generated OpenAPI contract](docs/openapi.json), also served at
-`/api/v1/openapi.json`, generates Core's wire types from the same schemas.
+Run `curl -fsS http://127.0.0.1:8788/readyz` from the host. Check
+`/api/v1/meta` for the server version and identity. The [API reference](openapi.json)
+also ships at `/api/v1/openapi.json`. Follow [Connect to a CQS server](../server-connections.md)
+to approve the first workspace, then confirm the sync status on both devices.
