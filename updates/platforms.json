@@ -10,24 +10,24 @@
       "architecture": "x64",
       "files": [
         {
-          "sha256": "9ed94175af35b20c301c70735e7bcdf3dd41489feec544de3639d83be94298a0",
+          "sha256": "00b9a3b3dc9d10f79c3e642be6f717810a7e5ddd77c64d787907cfcbd8d0710b",
           "kind": "installer",
           "timestamped": false,
           "filename": "CalciteQuickSolve_1.1.0_x64-setup.exe",
           "signatureStatus": "unsigned",
           "signerSubject": "",
-          "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcW5FVkJxZlhVWGYyRVJLSXRXeHc4ci9Ja2RXMkMva0dQUHUvVVNtdUlveUJCS3M5aURvc3loYlhlRThtRVYweFk2WkFOcHNUcnU3WkxOdERJK3RQRmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM3MDQ5CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4wCkxzaE1QNHZyVUMwYWpYUFNLVlRxeWNCUVFEdmNsR3c4eDkwNHRoZWlJcGhzcnF1dTZNYzVJVVJFVk1hMkVEUlFqem1WNm1SR0g3Rmc4NzNSUXhiakN3PT0K",
-          "bytes": 23400114
+          "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWpnM1VEOTZENll4aHBxRHBHQ25EVko2RXR0UnlvUUIrTmx6SjVsM2RtL0hQcWNPOFdRcUtMcWFOVGxKdmdxaWdsazY4VTVVYmFpSHdHaW9TTlB5Z2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ3ODk0CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4wCjVxTElwM1pqbGxVcjJ3eFhHamlZVzRWekw1VVJJU3Rpb0k3VUFJN01kdS90REsvbGhZS3RVZkdmdlpTc3dBRyt3aUNWaTI3UXJyUG9sb0xMMjNiY0NRPT0K",
+          "bytes": 23438946
         },
         {
-          "sha256": "4815e841765c7df6c17256299ea6613d3824c9f2dc22723a467ee12c666b4a48",
-          "installedSha256": "302574367773fba099eddbec6f0c505e627d65995b329a7a01ad4ba304f8ba68",
+          "sha256": "7695bad4a7de3656cda2ecf54932191ba030b0d948718c26e4fb4034701d1707",
+          "installedSha256": "f4732f35364ce341a4924eaf72173cfaeabaec10db0588d17bb60acbc6544e2c",
           "kind": "portable",
           "timestamped": false,
           "filename": "CalciteQuickSolve-1.1.0.exe",
           "signatureStatus": "unsigned",
           "signerSubject": "",
-          "bytes": 46830592
+          "bytes": 46862336
         },
         {
           "kind": "language",
@@ -92,8 +92,8 @@
         {
           "kind": "apk",
           "filename": "CalciteQuickSolve-1.1.0-android-arm64.apk",
-          "bytes": 41797071,
-          "sha256": "a1b4e1121eb0ed31e806ae2b57de76316e25372abe8e4fc75a3a6500d9056460",
+          "bytes": 41829839,
+          "sha256": "18a44f363e905c12995ffa0370c94d1af71bd85a1095febaefdb56ab53af9662",
           "signatureStatus": "signed",
           "signerSubject": "C=US, O=Android, CN=Android Debug",
           "timestamped": false
