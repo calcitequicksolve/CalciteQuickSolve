@@ -7,69 +7,69 @@
   "architecture": "x64",
   "files": [
     {
-      "sha256": "00b9a3b3dc9d10f79c3e642be6f717810a7e5ddd77c64d787907cfcbd8d0710b",
+      "sha256": "916a4f3da9f8e4a074818259117ec6367d2e54e52431abfdf6e57d6a4789fce5",
       "kind": "installer",
       "timestamped": false,
       "filename": "CalciteQuickSolve_1.1.0_x64-setup.exe",
       "signatureStatus": "unsigned",
       "signerSubject": "",
-      "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWpnM1VEOTZENll4aHBxRHBHQ25EVko2RXR0UnlvUUIrTmx6SjVsM2RtL0hQcWNPOFdRcUtMcWFOVGxKdmdxaWdsazY4VTVVYmFpSHdHaW9TTlB5Z2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ3ODk0CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4wCjVxTElwM1pqbGxVcjJ3eFhHamlZVzRWekw1VVJJU3Rpb0k3VUFJN01kdS90REsvbGhZS3RVZkdmdlpTc3dBRyt3aUNWaTI3UXJyUG9sb0xMMjNiY0NRPT0K",
-      "bytes": 23438946
+      "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcXJHM3JSejdsMUswdjdZbnY2eTZjT1B5UWl0aHFqMXZuWGNnQk9MQTJ0eG5zYmVTM25GaVJpeWEvWHBDZkloQlp5SFU4bElhQ2F2S2FsZEJWTjQ4REFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTEyMDEwCWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4wCnI1eFJLdmJrWStaVkZMRXlNeEZVY1BSbzJWTlVlWHNkM2JxMzRLVzhQb0FBdTZjN3VPMUV3Ui9kTWlxdjJ3enVpczhIQ1ZMbTcva29Vb0NuR013dkNRPT0K",
+      "bytes": 23463282
     },
     {
-      "sha256": "7695bad4a7de3656cda2ecf54932191ba030b0d948718c26e4fb4034701d1707",
-      "installedSha256": "f4732f35364ce341a4924eaf72173cfaeabaec10db0588d17bb60acbc6544e2c",
+      "sha256": "5e3513f8ec80bdd5b1f6b4458ed4d5f6c3a3c7a3a2c622b17083b1b1511040d8",
+      "installedSha256": "de959f8bb7561c8ee04d5ebab33a9853d80fcba1e74e807ff400b7d9ce280f34",
       "kind": "portable",
       "timestamped": false,
       "filename": "CalciteQuickSolve-1.1.0.exe",
       "signatureStatus": "unsigned",
       "signerSubject": "",
-      "bytes": 46862336
+      "bytes": 46908416
     },
     {
       "kind": "language",
       "filename": "en-US.json",
-      "bytes": 534947,
-      "sha256": "d460038e94f147fb7f05b428db6f7e4c2e365a0e1a45f135e95b08d706a73682"
+      "bytes": 535860,
+      "sha256": "f6a90b65270e073797abcb70fd1ec01a7cca9e128b269345b34b316cf164d34d"
     },
     {
       "kind": "language",
       "filename": "en-AU.json",
-      "bytes": 535199,
-      "sha256": "c3b80caffa85cb856cee97eaceac66651f48a9c9cfdfef64c9d95c43fb0a0501"
+      "bytes": 536112,
+      "sha256": "cd00a516fdbc0a5a6fe2d9faafd7bd3cb2ae2693cf468c9628932697c92daa1b"
     },
     {
       "kind": "language",
       "filename": "fr-FR.json",
-      "bytes": 649626,
-      "sha256": "ca9b677aa651ba7c21e97100eb21d788edfe18c601c4ac247e47d6ad56defd31"
+      "bytes": 650763,
+      "sha256": "73635852e0aea84a15dfa18daa7d005c01bc488ad85b5fb95b2f18203f1e11e1"
     },
     {
       "kind": "language",
       "filename": "de-DE.json",
-      "bytes": 643026,
-      "sha256": "0bea6cdbc2ed26d2e802cc67734e8b750e557edcf14f83b79d8dd27efb074c80"
+      "bytes": 644179,
+      "sha256": "630dff0a16f05ffe577e14603569ece6a02317511312b324e8a8011d8456b58b"
     },
     {
       "kind": "language",
       "filename": "es-ES.json",
-      "bytes": 629194,
-      "sha256": "7bdbdd215a713e284be180b7a604ab434a06aaac6f108ee441e70096ca0f3ded"
+      "bytes": 630237,
+      "sha256": "56722d3e1491c75e149fdd6f7b4b74cf40ab25429c06442b0f5366557ba63343"
     },
     {
       "kind": "language",
       "filename": "zh-CN.json",
-      "bytes": 511425,
-      "sha256": "a7d3a5c43a3af9da37d8927a904e5c71cfacaccab3b8baa7c062add4c3d49c91"
+      "bytes": 512406,
+      "sha256": "3186fe7bd40e78e1bb10adf4d7e5b89a0c18b2f66fb62617191ac7c41d8686d7"
     },
     {
       "kind": "language",
       "filename": "ja-JP.json",
-      "bytes": 689779,
-      "sha256": "309bb38bcfe45a839513103efe8b2257e3ce61930c5075a434e426c0e786cbbd"
+      "bytes": 691086,
+      "sha256": "617305179fed76784cedc04fbad2ddd5f5eb2bd4d32f579946c711a5bab73730"
     }
   ],
   "downloadHost": "github",
-  "publishedOn": "2026-12-21",
-  "notes": "# CalciteQuickSolve 1.1.0\n\nThis release brings animated graphs, searchable calculations, offline diagrams and a self-hosted web app to CalciteQuickSolve. For protected workspace sync, update the server and all editing devices together.\n\n## Calculator and graphs\n\n- Search all 200 keys by name, purpose or example, including keys in hidden sections. Pin and reorder sections. Each information panel links to its section in the [function guide](https://calcitequicksolve.app/docs/calculator-functions/), with 267 worked examples across the guide.\n- Combine calculations with hashes and encodings. Try `toupper(sha256(\"abc\"))` for an uppercase digest or `tolower(HEX(255))` for `0xff`. Explore matrices, statistics, machine learning and signal processing.\n- Open one resizable calculator pop-out on Windows or in the browser. It shares the expression and word wrap with the main window. Bracket pairs and error locations are highlighted as you type.\n- In RAD, try `sin(x-2*pi*t)` for a traveling wave or `sin(sqrt(x^2+y^2)-t)` for ripples. Playback pauses offscreen. Change the speed, pause or restart on the graph. **Settings → Calc → Graph loop (seconds)** accepts 1 to 3600 seconds and defaults to 60. The 3D view keeps its camera during playback, even when you release the mouse outside the plot.\n- Compact graph ranges leave more room for curves. The toolbar stays clear of the legend on narrow screens.\n\n## History, notes and languages\n\n- Use the tag icon beside a saved calculation to edit its label, tags or comment. Search those details or filter them in Advanced search. Recalling and saving creates an independent copy. Tap the ID to copy it, or hold **Copy ID** on a small screen to see the full value.\n- Search results have separate favorite controls. Action buttons and toggles are easier to distinguish in each theme. History has compact search and refresh controls and stays open when reopened quickly on Android.\n- Write Mermaid diagrams in fenced Markdown blocks. Preview, enlarge, copy or export them offline. See **Settings → Help & Docs → Mermaid diagrams in notes** for an example.\n- Review note revisions with clearer timestamps and metadata. The editor stays steadier during saves. Generated English names have more variety. License removal identifies the affected device.\n- Choose US or Australian English, Simplified Chinese, French, German, Spanish or Japanese under **Settings → General**. Calculator names and syntax stay in English.\n- Android includes a launch fix, a more compact four-column calculator and a resizable note editor. Desktop-only executable path and MCP controls stay off mobile.\n\n## Hosted server and sync\n\n- New calculations and graphs follow the default workspace for notes. Open **History**, select the tag beside a calculation, then choose a different **Workspace** in **Calculation details**. **Move** keeps the ID. **Copy** creates a new ID with independent details and graph settings.\n- To sync calculator history on Windows and Android, open **Settings → Sync → Edit** on the saved server. Enable **Sync saved calculations and graphs** for each linked workspace on both devices. Variables and functions have a separate, single sync destination. Folder sync alone leaves calculator history on each device.\n- Calculations inherit workspace protection. Moving or copying to an unprotected workspace makes the destination readable without a vault password. The dialog warns you before you confirm.\n- Open the web app at `/calc`, `/notes` or `/settings/api`. Browse notes from active workspaces and import an individual note by QR. Set a server display name and review its connection details.\n- Mount the signed activation file, set `license.file` and restart the server to enable Notes. Without a valid activation the calculator remains available. Configure `publicAliases` for additional HTTPS origins and register each origin’s OAuth callback.\n- In **Settings → API**, review requesting clients and workspace approvals. Rejected clients can retry. After approval, start the first sync on each device. Windows and Android list pending first syncs under **Settings → Sync**.\n- Select workspaces per server. Peer links support custom headers, native OAuth and catch-up after a disconnect. Removing a workspace from a server keeps the other copies. Reintroducing it requires approval and another first sync.\n- Server sign-in opens ordinary workspaces. Enroll matching vault keys on native devices for protected history and attachments. With a separate client-held vault password, the server can relay encrypted records without opening them. Server sign-in alone allows the server to unlock the workspace. Previously shared plain copies can remain readable. Before rotating keys, sync replicas and pause edits and mirroring. Rotate at the origin, then let the new keys propagate.\n\n## Install or update\n\nInstall over the existing Windows app or Android 11+ ARM64 APK to retain local data. The Windows installer carries the CalciteQuickSolve updater signature. The EXE files have no Windows Authenticode signature. Android retains the original application ID and signing certificate.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.0`. See the [server setup and deployment guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.0/docs/hosted-server) for Compose, activation and backup instructions.\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.0) · [User guides](https://calcitequicksolve.app/docs/) · [Languages](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.0/docs/languages.md)\n"
+  "publishedOn": "2026-12-22",
+  "notes": "# CalciteQuickSolve 1.1.0\n\nThis release brings animated graphs, searchable calculations, offline diagrams and a self-hosted web app to CalciteQuickSolve. For protected workspace sync, update the server and all editing devices together.\n\n## Calculator and graphs\n\n- Search all 200 keys by name, purpose or example, including keys in hidden sections. Pin and reorder sections. Each information panel links to its section in the [function guide](https://calcitequicksolve.app/docs/calculator-functions/), with 267 worked examples across the guide.\n- Combine calculations with hashes and encodings. Try `toupper(sha256(\"abc\"))` for an uppercase digest or `tolower(HEX(255))` for `0xff`. Explore matrices, statistics, machine learning and signal processing.\n- Open one resizable calculator pop-out on Windows or in the browser. It shares the expression and word wrap with the main window. Bracket pairs and error locations are highlighted as you type.\n- In RAD, try `sin(x-2*pi*t)` for a traveling wave or `sin(sqrt(x^2+y^2)-t)` for ripples. Playback pauses offscreen. Change the speed, pause or restart on the graph. **Settings → Calc → Graph loop (seconds)** accepts 1 to 3600 seconds and defaults to 60. The 3D view keeps its camera during playback, even when you release the mouse outside the plot.\n- Compact graph ranges leave more room for curves. The toolbar stays clear of the legend on narrow screens.\n\n## History, notes and languages\n\n- Open `cqs://calc/1%2B2` to preview a calculation or `cqs://note/Hello?title=Greeting&tag=Review` to start a note. Windows opens the draft in a separate window. Android opens Notes. Links can select existing labels and tags. See the [link guide](https://calcitequicksolve.app/docs/browser-links/#prefill).\n- Use the tag icon beside a saved calculation to edit its label, tags or comment. Search those details or filter them in Advanced search. Recalling and saving creates an independent copy. Tap the ID to copy it, or hold **Copy ID** on a small screen to see the full value.\n- Search results have separate favorite controls. Action buttons and toggles are easier to distinguish in each theme. History has compact search and refresh controls and stays open when reopened quickly on Android.\n- Write Mermaid diagrams in fenced Markdown blocks. Preview, enlarge, copy or export them offline. See **Settings → Help & Docs → Mermaid diagrams in notes** for an example.\n- Review note revisions with clearer timestamps and metadata. The editor stays steadier during saves. Generated English names have more variety. License removal identifies the affected device.\n- Choose US or Australian English, Simplified Chinese, French, German, Spanish or Japanese under **Settings → General**. Calculator names and syntax stay in English.\n- Android includes a launch fix, a more compact four-column calculator and a resizable note editor. Desktop-only executable path and MCP controls stay off mobile.\n\n## Hosted server and sync\n\n- Editing notes with large attachments is faster. Background checks skip unchanged history, and text edits reuse confirmed attachment references.\n- New calculations and graphs follow the default workspace for notes. Open **History**, select the tag beside a calculation, then choose a different **Workspace** in **Calculation details**. **Move** keeps the ID. **Copy** creates a new ID with independent details and graph settings.\n- To sync calculator history on Windows and Android, open **Settings → Sync → Edit** on the saved server. Enable **Sync saved calculations and graphs** for each linked workspace on both devices. Variables and functions have a separate, single sync destination. Folder sync alone leaves calculator history on each device.\n- Calculations inherit workspace protection. Moving or copying to an unprotected workspace makes the destination readable without a vault password. The dialog warns you before you confirm.\n- Open the web app at `/calc`, `/notes` or `/settings/api`. Browse notes from active workspaces and import an individual note by QR. Set a server display name and review its connection details.\n- Mount the signed activation file, set `license.file` and restart the server to enable Notes. Without a valid activation the calculator remains available. Configure `publicAliases` for additional HTTPS origins and register each origin’s OAuth callback.\n- In **Settings → API**, review requesting clients and workspace approvals. Rejected clients can retry. After approval, start the first sync on each device. Windows and Android list pending first syncs under **Settings → Sync**.\n- Select workspaces per server. Peer links support custom headers, native OAuth and catch-up after a disconnect. Removing a workspace from a server keeps the other copies. Reintroducing it requires approval and another first sync.\n- Server sign-in opens ordinary workspaces. Enroll matching vault keys on native devices for protected history and attachments. With a separate client-held vault password, the server can relay encrypted records without opening them. Server sign-in alone allows the server to unlock the workspace. Previously shared plain copies can remain readable. Before rotating keys, sync replicas and pause edits and mirroring. Rotate at the origin, then let the new keys propagate.\n\n## Install or update\n\nInstall over the existing Windows app or Android 11+ ARM64 APK to retain local data. The Windows installer carries the CalciteQuickSolve updater signature. The EXE files have no Windows Authenticode signature. Android retains the original application ID and signing certificate.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.0`. See the [server setup and deployment guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.0/docs/hosted-server) for Compose, activation and backup instructions.\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.0) · [User guides](https://calcitequicksolve.app/docs/) · [Languages](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.0/docs/languages.md)\n"
 }

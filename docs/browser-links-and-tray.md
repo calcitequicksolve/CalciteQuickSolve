@@ -2,6 +2,8 @@
 
 Browser links bring the main app window forward and open the requested page or note. The note’s workspace must be connected on that computer.
 
+[Start a calculation or a new note](browser-links.md#prefill)
+
 ## Enable or repair browser links
 
 The Windows installer registers CalciteQuickSolve links for your Windows user. A standalone copy can register itself on its first launch when no existing registration is present. Put the standalone EXE in its permanent folder before launching it.

@@ -31,6 +31,21 @@ Supported links open the main window, including when the app is minimized or hid
 
 > A calculator link can update the usual live preview; it does not submit the expression to History. If it would replace text already in Expression, the app asks before replacing it.
 
+<a id="prefill"></a>
+
+## Start a calculation or a new note
+
+On Windows and Android, the first link previews 1+2 without saving it to History. The second opens a fresh draft in your default workspace, in a separate note window on Windows or in Notes on Android. Your usual autosave setting applies.
+
+- Encode each value separately. Use %20 for a space, %2B for a plus, %2F for a slash and %0A for a line break. Keep links under 16 KiB and avoid private text in browser history.
+- Use title for the note name and choose format=plain (the default) or format=markdown.
+- Use label for one existing label. Repeat tag or use tags=Work,Review for up to 30 existing tags. You can use names or IDs. Unknown names and duplicate tags are skipped.
+
+```
+cqs://calc/1%2B2
+cqs://note/your%20text%20here?title=Budget&label=Work&tag=Review&format=plain
+```
+
 <a id="open-note"></a>
 
 ## Open an existing note by ID
