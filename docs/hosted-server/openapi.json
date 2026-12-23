@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "CalciteQuickSolve Server API",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Protocol 1. Single shared tenant with an activated server. Clients use read and write permissions for signed encrypted workspace sync. The API never accepts API keys in URLs."
   },
   "servers": [
@@ -935,6 +935,110 @@
         }
       }
     },
+    "/api/v1/sync-activity": {
+      "get": {
+        "operationId": "get__api_v1_sync_activity",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Same-origin web app with workspace sync access. Returns pending workspace/client pairs, recent confirmations and limit (default 50). Changes include counts, encrypted record bytes when known and up to 25 opaque revision references, with directions relative to the client."
+      },
+      "post": {
+        "operationId": "post__api_v1_sync_activity",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CQS-Request",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Cookie mutations also require the session X-CQS-CSRF value. Standard Bearer MCP clients do not need this application header."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "clear"
+                    ],
+                    "properties": {
+                      "clear": {
+                        "const": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "limit"
+                    ],
+                    "properties": {
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; safe integer sequences are decimal strings."
+          },
+          "400": {
+            "description": "Bounded validation error."
+          },
+          "401": {
+            "description": "Authentication or re-login required; retain the local journal."
+          },
+          "403": {
+            "description": "User/group, credential scope or CSRF rejected."
+          },
+          "409": {
+            "description": "Missing dependency, changed epoch, cursor or reviewed heads; retain local edits."
+          }
+        },
+        "description": "Same-origin web app administrator. Clear recent in-memory confirmations or save a server-wide item limit. Both actions are audited and leave replication receipts intact."
+      }
+    },
     "/api/v1/clients": {
       "get": {
         "operationId": "get__api_v1_clients",
@@ -1155,6 +1259,17 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "clientSync",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "description": "On the first page, include web-app-only client totals and counts by opaque current revision ID."
           }
         ],
         "responses": {

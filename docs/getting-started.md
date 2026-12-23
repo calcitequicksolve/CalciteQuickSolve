@@ -79,7 +79,9 @@ On Windows, Settings → Updates checks the public CalciteQuickSolve GitHub repo
 
 - Installed copies can choose Install now and reopen or Update on next restart. Update automatically downloads an eligible update in the background and installs it at the next app launch.
 - Standalone copies check GitHub for updates and open GitHub Releases to download a replacement EXE.
-- Update to betas is off by default. Turn it on, then click Check for updates to test beta releases. Beta users also receive newer production releases. Changing this option cancels queued updates; turning it off never downgrades the app. Older builds that still use the website need a one-time manual installation of 1.1.0 to switch to GitHub.
+- Windows can check for updates through GitHub or calcitequicksolve.app. If a download fails because of a network error, the app tries the other source once. The app verifies the update signature and SHA-256 checksum for the same installer from either source.
+- If you have 0.1.7 installed on Windows, choose Check for updates again. If the error persists, save your work, quit the app and run the latest Windows installer over your existing copy.
+- Update to betas is off by default. Turn it on and choose Check for updates to try beta releases. You still receive newer production releases. Changing this option cancels queued updates. Turning it off never downgrades the app.
 - Turning off Enable updates stops checks, downloads, queued installation, and notifications. Automatic checks and notifications can also be controlled separately.
 - Dismiss hides the current version's update notice until a newer version is found; the release remains visible in Settings.
 - Closing the main window leaves the app running in the tray. A queued update waits until you quit and launch the app again.

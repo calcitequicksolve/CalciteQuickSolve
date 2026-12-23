@@ -1,6 +1,6 @@
 # CalciteQuickSolve hosted server
 
-Server and shared WUI for **1.1.0**. The service runs unattended. The WUI
+Server and shared WUI for **1.1.1**. The service runs unattended. The WUI
 opens workspaces with server sign-in and supports a separate vault password
 per workspace. Native connections resume using their device-local keys.
 
@@ -26,9 +26,17 @@ workspaces use a shared vault password. The hosted WUI
 is part of the paid self-hosted distribution; native licensing is unchanged.
 Licensing services and PHP signing remain in Website/signing.
 
+## Check sync activity
+
+In a shared note, **Synced X/Y** counts the clients that confirmed this revision out of all clients syncing that workspace. On Windows and Android, it counts linked servers.
+
+Open **Settings → Activity** to check pending and completed transfers. Expand an item in **Details** to copy a revision ID. The encrypted size excludes retries and protocol overhead. Recent entries clear on restart. The server reconstructs pending work from the current revisions and each client’s receipt. Older revision details may be unavailable after a restart.
+
+For historical reporting, collect the server’s JSON logs. `SYNC_PUBLISHED` records a publication and `SYNC_CONFIRMED` records a client receipt. The publishing device can confirm its own upload, so use one event type for each metric. `noteCount` counts distinct notes and `byKind.note` counts revisions. Join additional `SYNC_REFERENCES` lines by `correlation_id`. Match `workspaceId` and `refs[].revisionId` across events to follow a delivery. Administrators can review server and MCP actions in **Settings → Audit**.
+
 ## Run with Docker Compose
 
-Use the Linux amd64 image `slyke/calcitequicksolve-server:v1.1.0`. For an
+Use the Linux amd64 image `slyke/calcitequicksolve-server:v1.1.1`. For an
 upgrade, back up the current installation and keep the existing configuration,
 data volume and Compose project name. Change the image tag, then run
 `docker compose pull` and `docker compose up -d` in that project.
@@ -41,7 +49,7 @@ For a new server, create a private directory outside any Git checkout.
    on standard input and end input. Keep the password out of command arguments.
 
    ```sh
-   docker run --rm -i slyke/calcitequicksolve-server:v1.1.0 hash-password
+   docker run --rm -i slyke/calcitequicksolve-server:v1.1.1 hash-password
    ```
 
 3. Create `server.env` beside the Compose file. Use the public address of

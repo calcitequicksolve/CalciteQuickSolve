@@ -6,9 +6,9 @@ Find your way around the phone UI and understand which desktop workflows are sti
 
 ## Install the Android app
 
-Download the signed 1.1.0 ARM64 APK from the official CalciteQuickSolve GitHub Release. It requires Android 11 or later. Allow installation from your browser or file manager when Android asks, then open the downloaded APK. This is a direct APK distribution; it does not imply a Play Store listing.
+Download the signed 1.1.1 ARM64 APK from the official CalciteQuickSolve GitHub Release. It requires Android 11 or later. Allow installation from your browser or file manager when Android asks, then open the downloaded APK. This is a direct APK distribution; it does not imply a Play Store listing.
 
-- The 1.1.0 APK keeps the existing application ID and signing certificate, so it updates the earlier APK in place. Install it over the existing app to retain notes, settings, workspace connections and keys. Do not uninstall the app first.
+- The 1.1.1 APK keeps the existing application ID and signing certificate, so it updates the earlier APK in place. Install it over the existing app to retain notes, settings, workspace connections and keys. Do not uninstall the app first.
 - Calculator behavior, note formats, trial/licensing rules and portable encryption formats are shared with desktop.
 - Full-profile backup restore, ordered document tabs and file/attachment share intents remain unfinished. Shared workspace folders are available through the Android folder picker; main-library switching and automatic plain/encrypted exports remain Windows features.
 - Desktop tray, global shortcuts, Quick windows and popped-out windows are not Android features.
