@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "CalciteQuickSolve Server API",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "Protocol 1. Single shared tenant with an activated server. Clients use read and write permissions for signed encrypted workspace sync. The API never accepts API keys in URLs."
   },
   "servers": [

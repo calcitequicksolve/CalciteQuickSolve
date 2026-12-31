@@ -42,6 +42,12 @@ Press Ctrl + Alt + Space to open the small calculator from your desktop. Press E
 
 ![Keep Quick Calc nearby](images/quick-calculation.png)
 
+## Sync while the window is hidden
+
+On Windows, you can leave the app in the tray and continue syncing. Connected servers send WebSocket notifications when something changes. If a connection cannot use WebSockets, the app checks at the interval you set in Sync settings. Local edits still autosave on your usual schedule.
+
+For shared folders, keep **Watch external files** enabled. Windows tells the app about changes. A safety scan every five minutes catches missed notifications. If a folder cannot be watched, the app checks it every five seconds while it retries.
+
 <a id="tray-and-quit"></a>
 
 ## Choose what a tray click does

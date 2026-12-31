@@ -3,31 +3,31 @@
   "releases": [
     {
       "schemaVersion": 1,
-      "version": "1.1.1",
-      "releasedOn": "2026-12-22",
+      "version": "1.1.2",
+      "releasedOn": "2026-12-31",
       "channel": "prod",
       "platform": "Windows",
       "architecture": "x64",
       "files": [
         {
-          "signerSubject": "",
-          "bytes": 23478567,
-          "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWtyWllUSkpMeXFucG81dXM3NUFJa2pVM2ZJdnBMYUJ0a2R4dnFxVlIrU1hCYXErQUNMNExva0EyVzFGS2FjTmxZRzBzTVhCb09wQ0xjVVdqc3E5RlFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDI4NDUwCWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4xCnBvQ0tMV1pxOXlnUFlDRWhvdEd3NGtYSDJXSjh6cy95ZVVXTTNFb1BEbFQxVGMreVdBNFU4UWY2UVFnZlYySE5wK0JRUElZZ3gwZXgweXVEUmVZTUFRPT0K",
+          "bytes": 23479208,
           "timestamped": false,
-          "filename": "CalciteQuickSolve_1.1.1_x64-setup.exe",
+          "sha256": "6e33c98715a4f1379ee0cbabed1180bc42c7c1243f3e6c9686ef5baebafa4967",
+          "signerSubject": "",
+          "signatureStatus": "unsigned",
+          "updaterSignature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUjI4amQ2bWRMcWxxTXRPdFhtcVoyT3ZyVFNTM0RLdlJJYXprcnd0QUhmWVFZL0c4T3dnWUtiWkVkTGFMRWlrdyt2TjVnR2ZMZThWT3dwMzZjYUxDNGl0eVFDRFFkVGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzYwOTY3CWZpbGU6Q2FsY2l0ZVF1aWNrU29sdmVfMS4xLjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4yCmpYMjNFVTRDL0hzWndFUjN1TzhrZXl3VXEyTEdNeWh6WUJtTDMyWjdTWGxtTUtRTWtMZGhXUEFLU1hoWXI3ZWNRUE90dmtJU25xS0tGdEN0WXRKQkNnPT0K",
           "kind": "installer",
-          "sha256": "0aaad822eeff7007570393264cc6d2cca259a55de0a3196ae1af10477627bb80",
-          "signatureStatus": "unsigned"
+          "filename": "CalciteQuickSolve_1.1.2_x64-setup.exe"
         },
         {
-          "signerSubject": "",
-          "bytes": 46964224,
+          "bytes": 46983168,
           "timestamped": false,
-          "filename": "CalciteQuickSolve-1.1.1.exe",
+          "sha256": "7100e08726bf58db6183186987d4bf10bb888630ec6e24284d5b5bec4099497f",
+          "signerSubject": "",
+          "signatureStatus": "unsigned",
+          "installedSha256": "5f90e70f841f0d916ba01c3330f8c88eadf39d9ae9344676e1b9738cfe531cf6",
           "kind": "portable",
-          "sha256": "6a9518c8d9e8e2a5778f0f91406516b4e8465599da5ba6e756fc4bde233e5cf1",
-          "installedSha256": "d4e6e51a19403ae50ff071d9ef9c3c3580d8b1ba89aaf9b86e23efa18cf477a1",
-          "signatureStatus": "unsigned"
+          "filename": "CalciteQuickSolve-1.1.2.exe"
         },
         {
           "kind": "language",
@@ -72,36 +72,36 @@
           "sha256": "55bbf2fa0d468205a2feeffc225e3ca51c69cec6dc711003fa0b23917d086461"
         }
       ],
-      "notes": "# CalciteQuickSolve 1.1.1\n\n## See where a note has synced\n\n- In a linked workspace, **Synced 1/2** means one of two servers has confirmed the current version of the note. In the server web app, the same counter tracks clients for that workspace. Hover over the counter to check the direction. Local workspaces hide it.\n- Open **Settings → Activity** to see pending and recent syncs. Each row shows the endpoints, direction, encrypted size when available and completion time in local 24-hour time.\n- **1 note, 2 revisions** means two versions of the same note were transferred. Choose **Details** to see each revision’s size and copy its ID. The first 25 records have individual details.\n- Recent activity keeps 50 entries by default. Set a limit from 1 to 500 or clear the list. Restarting clears recent entries and keeps the limit. Pending work is recalculated when clients reconnect.\n\n## Sign-in and updates\n\n- On Windows, choose **Copy sign-in URL** after starting OAuth sign-in to continue in another browser on the same PC.\n- If a Windows update download encounters a network error, the app tries the other source once. It checks the installer’s signature and SHA-256 checksum whether the download starts at GitHub or calcitequicksolve.app.\n- Windows users on 0.1.7 can try **Check for updates** again. If it still fails, save your work, quit the app and run the installer over your existing copy.\n- In pop-out note windows, the Retry button stays beside the error message and wraps below it in narrow windows.\n\n## Server administrators\n\n**Settings → Audit** shows server and MCP actions. Structured sync logs now distinguish publications, client confirmations and individual revision references. The server counts intermediate note revisions when they are available in memory. A restart or cache eviction can leave earlier sizes and revision details unavailable.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.1`. See the [server setup guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.1/docs/hosted-server).\n\n## Downloads\n\nChoose the Windows x64 installer for an in-place update or the standalone EXE for a portable copy. The installer carries a CalciteQuickSolve updater signature. The Windows files have no Authenticode signature. The Android 11+ ARM64 APK retains the application ID and signing certificate for in-place updates.\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.1) · [User guides](https://calcitequicksolve.app/docs/) · [Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.1/docs/languages.md)\n",
+      "notes": "# CalciteQuickSolve 1.1.2\n\n## Lower CPU use in the Windows tray\n\n- Hidden editors stop blinking the text cursor. When you restore a window, the cursor blinks again and your selection stays in place.\n- When a synced edit arrives during conflict review, closing the dialog keeps your cursor or selection with the text you were editing.\n- Autosave schedules work for pending edits and keeps your existing save settings. Idle editors, sync review panels and the disabled MCP service wake up less often.\n- Background sync stays active when you close the main window to the tray or start Windows with CalciteQuickSolve in the tray. Choose **Save and quit** to stop the app completely.\n\n## How background sync works\n\n- **Server sync** uses a WebSocket to hear about changes. The app transfers encrypted data over HTTP. If the WebSocket is unavailable, the app checks at the interval you chose in Sync settings.\n- **Shared folders** on Windows use file change notifications. With **Watch external files** enabled, a five-minute safety scan catches missed notifications. If the folder cannot be watched, the app checks it every five seconds while it retries.\n\n## Downloads\n\nChoose the Windows x64 installer for an in-place update or the standalone EXE for a portable copy. The installer carries a CalciteQuickSolve updater signature. The Windows executables have no Authenticode signature.\n\nThe Android 11+ ARM64 APK retains its application ID and signing certificate. Install it over your existing copy to keep your settings and workspaces.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.2`. See the [server setup guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.2/docs/hosted-server).\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.2) · [User guides](https://calcitequicksolve.app/docs/) · [Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.2/docs/languages.md)\n",
       "downloadHost": "github",
-      "publishedOn": "2026-12-23"
+      "publishedOn": "2026-12-31"
     },
     {
       "schemaVersion": 1,
-      "version": "1.1.1",
-      "releasedOn": "2026-12-22",
+      "version": "1.1.2",
+      "releasedOn": "2026-12-31",
       "channel": "prod",
       "platform": "Android",
       "architecture": "ARM64",
       "minimumOS": "Android 11+",
-      "versionCode": 1001001,
+      "versionCode": 1001002,
       "applicationId": "com.calcitequicksolve.android.debug",
       "debuggable": false,
       "certificateSha256": "a1d5809308571099936732a84676143018c03cc2b9defb6ed9c841a1d51cacbc",
       "files": [
         {
           "kind": "apk",
-          "filename": "CalciteQuickSolve-1.1.1-android-arm64.apk",
+          "filename": "CalciteQuickSolve-1.1.2-android-arm64.apk",
           "bytes": 41923235,
-          "sha256": "0a64902f430b527f406d4fc955dac9a73564bc7f9d34218f0c3e0017de7cd16d",
+          "sha256": "4cc8e330f6dc8f13562d50380dc262840299c0a0fb50098f8827a16cedfb367b",
           "signatureStatus": "signed",
           "signerSubject": "C=US, O=Android, CN=Android Debug",
           "timestamped": false
         }
       ],
-      "notes": "# CalciteQuickSolve 1.1.1\n\n## See where a note has synced\n\n- In a linked workspace, **Synced 1/2** means one of two servers has confirmed the current version of the note. In the server web app, the same counter tracks clients for that workspace. Hover over the counter to check the direction. Local workspaces hide it.\n- Open **Settings → Activity** to see pending and recent syncs. Each row shows the endpoints, direction, encrypted size when available and completion time in local 24-hour time.\n- **1 note, 2 revisions** means two versions of the same note were transferred. Choose **Details** to see each revision’s size and copy its ID. The first 25 records have individual details.\n- Recent activity keeps 50 entries by default. Set a limit from 1 to 500 or clear the list. Restarting clears recent entries and keeps the limit. Pending work is recalculated when clients reconnect.\n\n## Sign-in and updates\n\n- On Windows, choose **Copy sign-in URL** after starting OAuth sign-in to continue in another browser on the same PC.\n- If a Windows update download encounters a network error, the app tries the other source once. It checks the installer’s signature and SHA-256 checksum whether the download starts at GitHub or calcitequicksolve.app.\n- Windows users on 0.1.7 can try **Check for updates** again. If it still fails, save your work, quit the app and run the installer over your existing copy.\n- In pop-out note windows, the Retry button stays beside the error message and wraps below it in narrow windows.\n\n## Server administrators\n\n**Settings → Audit** shows server and MCP actions. Structured sync logs now distinguish publications, client confirmations and individual revision references. The server counts intermediate note revisions when they are available in memory. A restart or cache eviction can leave earlier sizes and revision details unavailable.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.1`. See the [server setup guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.1/docs/hosted-server).\n\n## Downloads\n\nChoose the Windows x64 installer for an in-place update or the standalone EXE for a portable copy. The installer carries a CalciteQuickSolve updater signature. The Windows files have no Authenticode signature. The Android 11+ ARM64 APK retains the application ID and signing certificate for in-place updates.\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.1) · [User guides](https://calcitequicksolve.app/docs/) · [Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.1/docs/languages.md)\n",
+      "notes": "# CalciteQuickSolve 1.1.2\n\n## Lower CPU use in the Windows tray\n\n- Hidden editors stop blinking the text cursor. When you restore a window, the cursor blinks again and your selection stays in place.\n- When a synced edit arrives during conflict review, closing the dialog keeps your cursor or selection with the text you were editing.\n- Autosave schedules work for pending edits and keeps your existing save settings. Idle editors, sync review panels and the disabled MCP service wake up less often.\n- Background sync stays active when you close the main window to the tray or start Windows with CalciteQuickSolve in the tray. Choose **Save and quit** to stop the app completely.\n\n## How background sync works\n\n- **Server sync** uses a WebSocket to hear about changes. The app transfers encrypted data over HTTP. If the WebSocket is unavailable, the app checks at the interval you chose in Sync settings.\n- **Shared folders** on Windows use file change notifications. With **Watch external files** enabled, a five-minute safety scan catches missed notifications. If the folder cannot be watched, the app checks it every five seconds while it retries.\n\n## Downloads\n\nChoose the Windows x64 installer for an in-place update or the standalone EXE for a portable copy. The installer carries a CalciteQuickSolve updater signature. The Windows executables have no Authenticode signature.\n\nThe Android 11+ ARM64 APK retains its application ID and signing certificate. Install it over your existing copy to keep your settings and workspaces.\n\nFor Linux amd64, use `slyke/calcitequicksolve-server:v1.1.2`. See the [server setup guide](https://github.com/calcitequicksolve/CalciteQuickSolve/tree/v1.1.2/docs/hosted-server).\n\n[Downloads and checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.2) · [User guides](https://calcitequicksolve.app/docs/) · [Language files](https://github.com/calcitequicksolve/CalciteQuickSolve/blob/v1.1.2/docs/languages.md)\n",
       "downloadHost": "github",
-      "publishedOn": "2026-12-23"
+      "publishedOn": "2026-12-31"
     }
   ]
 }

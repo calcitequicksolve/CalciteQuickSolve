@@ -15,16 +15,16 @@ and release-specific technical details.
 
 ## Latest release
 
-**[1.1.1](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.1)**
-shows where a note has synced, groups revisions in Activity and improves Windows updates and browser sign-in.
+**[1.1.2](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/tag/v1.1.2)**
+reduces CPU use in the Windows tray while keeping WebSocket sync and autosave active.
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.1/CalciteQuickSolve_1.1.1_x64-setup.exe) · [Standalone EXE](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.1/CalciteQuickSolve-1.1.1.exe) |
-| Android 11+, ARM64 | [Signed APK](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.1/CalciteQuickSolve-1.1.1-android-arm64.apk) |
+| Windows x64 | [Installer](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.2/CalciteQuickSolve_1.1.2_x64-setup.exe) · [Standalone EXE](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.2/CalciteQuickSolve-1.1.2.exe) |
+| Android 11+, ARM64 | [Signed APK](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.2/CalciteQuickSolve-1.1.2-android-arm64.apk) |
 
-[Release notes](release-notes/1.1.1.md) ·
-[SHA-256 checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.1/SHA256SUMS.txt) ·
+[Release notes](release-notes/1.1.2.md) ·
+[SHA-256 checksums](https://github.com/calcitequicksolve/CalciteQuickSolve/releases/download/v1.1.2/SHA256SUMS.txt) ·
 [All releases](https://github.com/calcitequicksolve/CalciteQuickSolve/releases)
 
 For Linux amd64, see [Install the hosted server](docs/hosted-server/README.md).
